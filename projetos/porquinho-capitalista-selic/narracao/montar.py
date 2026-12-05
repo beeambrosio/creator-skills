@@ -10,9 +10,14 @@ starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", log)]
 ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", log) and [m[0] for m in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", log)]]
 durs = [float(m[1]) for m in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", log)]
 total = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",src]))
-sil = [(s, e) for s, e, d in zip(starts, ends, durs) if d >= 0.8 and e < total - 0.05]
-assert len(sil) == 20, len(sil)
-cuts = [0.0] + [(s + e) / 2 for s, e in sil] + [total]
+cortes = os.path.join(os.path.dirname(src), "cortes.json")
+if os.path.exists(cortes):  # cut points chosen/checked by hand (see COMO-FAZER.md)
+    cuts = [0.0] + json.load(open(cortes)) + [total]
+else:
+    sil = [(s, e) for s, e, d in zip(starts, ends, durs) if d >= 0.8 and e < total - 0.05]
+    assert len(sil) == 20, f"achei {len(sil)} pausas longas, preciso de 20: crie narracao/cortes.json"
+    cuts = [0.0] + [(s + e) / 2 for s, e in sil] + [total]
+assert len(cuts) == 22
 html_p = f"{W}/versao1-html/index.html"
 css = "@font-face{font-family:'Archivo Black';src:url(fonts/archivo-black-latin-400-normal.woff2) format('woff2');}\n"
 for w in [400,500,600,700,800,900]:

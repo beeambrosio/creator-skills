@@ -12,3 +12,8 @@ Rodar a partir da raiz do repositório. `P=projetos/porquinho-capitalista-selic`
 
 `index.original.html` guarda os tempos originais; `index.html` é gerado pelo passo 2.
 As fontes (Archivo Black, Montserrat) estão em `versao1-html/fonts`.
+
+## Quando as pausas entre falas são curtas
+O `montar.py` procura 20 pausas longas (0,8 s ou mais). O modelo novo pausa menos, então os pontos de corte
+ficam em `narracao/cortes.json` (20 tempos, em segundos). Confira cada pedaço transcrevendo-o antes de renderizar:
+um corte no meio de uma frase desalinha legenda e boca. Para gerar uma narração nova, apague o `cortes.json` antigo.

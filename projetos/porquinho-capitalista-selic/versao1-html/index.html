@@ -375,19 +375,19 @@ const POSES = {
 // ---------- scenes
 const SCENES = [
   {bg:'b1', head:'SELIC: O QUE É?', sub:'', big:'', pose:'point', prop:null, pig:{x:540,y:1380,s:1.5},
-   chunks:[['Já reparou que quando a <b>Selic sobe</b>, tudo fica mais caro…',3.92],['…mas a sua poupança <b>rende mais</b>? 🤔',2.26],['Bora entender em 1 minuto! 🐷',1.97]]},
+   chunks:[['Já reparou que quando a <b>Selic sobe</b>, tudo fica mais caro…',3.84],['…mas a sua poupança <b>rende mais</b>? 🤔',2.27],['Bora entender em 1 minuto! 🐷',1.72]]},
   {bg:'b2', head:'TAXA BÁSICA DE JUROS', sub:'', big:'', pose:'open', prop:'p2', pig:{x:420,y:1390,s:1.32},
-   chunks:[['A Selic é a <b>taxa básica de juros</b> do Brasil.',3.15],['Ela é a referência pra quase todos os outros juros:',3.21],['empréstimo, financiamento, cartão e investimentos.',3.67]]},
+   chunks:[['A Selic é a <b>taxa básica de juros</b> do Brasil.',3.03],['Ela é a referência pra quase todos os outros juros:',3.2],['empréstimo, financiamento, cartão e investimentos.',3.79]]},
   {bg:'b3', head:'QUEM DECIDE?', sub:'O COPOM, do Banco Central', big:'', pose:'present', prop:'p3', pig:{x:330,y:1390,s:1.3},
-   chunks:[['Quem define a Selic é o <b>Copom</b>,',2.24],['um comitê do <b>Banco Central</b>,',1.95],['que se reúne <b>8 vezes por ano</b> — a cada ~45 dias.',4.27]]},
+   chunks:[['Quem define a Selic é o <b>Copom</b>,',2.56],['um comitê do <b>Banco Central</b>,',1.81],['que se reúne <b>8 vezes por ano</b> — a cada ~45 dias.',3.91]]},
   {bg:'b4', head:'FREIO <span style="font-size:.6em">vs</span> ACELERADOR', sub:'', big:'', pose:'drive', prop:'p4', pig:{x:540,y:1330,s:1.15},
-   chunks:[['O objetivo é <b>controlar a inflação</b>.',2.66],['Pensa na economia como um carro:',2.21],['Selic alta é o <b>freio</b>. Selic baixa é o <b>acelerador</b>.',4.32]]},
+   chunks:[['O objetivo é <b>controlar a inflação</b>.',2.7],['Pensa na economia como um carro:',1.91],['Selic alta é o <b>freio</b>. Selic baixa é o <b>acelerador</b>.',4.0]]},
   {bg:'b5', head:'SELIC ALTA ⬆️', sub:'crédito caro • renda fixa rende mais', big:'', pose:'high', prop:'p5', pig:{x:610,y:1390,s:1.3},
-   chunks:[['Com a Selic alta, pegar dinheiro emprestado <b>fica caro</b>.',3.53],['As pessoas compram menos e os preços sobem mais devagar.',3.37],['E a renda fixa, tipo <b>Tesouro Selic e CDB</b>, rende mais! 💰',4.22]]},
+   chunks:[['Com a Selic alta, pegar dinheiro emprestado <b>fica caro</b>.',3.28],['As pessoas compram menos e os preços sobem mais devagar.',3.33],['E a renda fixa, tipo <b>Tesouro Selic e CDB</b>, rende mais! 💰',4.25]]},
   {bg:'b6', head:'SELIC BAIXA ⬇️', sub:'crédito barato • risco de inflação', big:'', pose:'low', prop:'p6', pig:{x:470,y:1390,s:1.28},
-   chunks:[['Já com a Selic baixa, o crédito <b>fica barato</b>,',3.11],['o consumo aumenta e a economia acelera.',2.65],['Bom pra crescer… mas se exagerar, a <b>inflação volta</b>. ⚠️',3.99]]},
+   chunks:[['Já com a Selic baixa, o crédito <b>fica barato</b>,',3.08],['o consumo aumenta e a economia acelera.',2.77],['Bom pra crescer… mas se exagerar, a <b>inflação volta</b>. ⚠️',3.56]]},
   {bg:'b1', head:'SELIC HOJE', sub:'', big:'13,75%', pose:'thumb', prop:'p7', pig:{x:540,y:1400,s:1.22},
-   chunks:[['Hoje a Selic está em <b>13,75% ao ano</b>.',3.98],['Hora de fugir de dívida cara e fazer seu dinheiro trabalhar!',3.68],['Me segue que eu explico cada investimento! 🐷',2.47]]},
+   chunks:[['Hoje a Selic está em <b>13,75% ao ano</b>.',3.82],['Hora de fugir de dívida cara e fazer seu dinheiro trabalhar!',3.62],['Me segue que eu explico cada investimento! 🐷',2.88]]},
 ];
 let acc=0;
 for(const s of SCENES){ s.start=acc; s.dur=s.chunks.reduce((a,c)=>a+c[1],0); s.end=acc+s.dur; acc=s.end; }
