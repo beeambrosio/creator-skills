@@ -18,13 +18,14 @@ import shutil
 import subprocess
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 import wave
 from pathlib import Path
 
 API = "https://generativelanguage.googleapis.com/v1beta"
-DEFAULT_MODEL = "gemini-2.5-flash-preview-tts"
+DEFAULT_MODEL = "gemini-3.8-flash-tts"
 PRESETS_FILE = Path(os.environ.get("GEMINI_VOICE_PRESETS",
                                    Path.home() / ".creator-skills" / "voice-presets.json"))
 OUT_DIR = Path(os.environ.get("GEMINI_VOICE_OUT", "audios"))
@@ -101,7 +102,7 @@ def synthesize(prompt: str, voice: str, model: str, retries: int = 3) -> tuple[b
 
 def save(pcm: bytes, rate: int, out: Path, fmt: str) -> list[Path]:
     out.parent.mkdir(parents=True, exist_ok=True)
-    wav = out.with_suffix(".wav")
+    wav = out.parent / (out.name + ".wav")
     with wave.open(str(wav), "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
@@ -111,7 +112,7 @@ def save(pcm: bytes, rate: int, out: Path, fmt: str) -> list[Path]:
     if fmt in ("mp3", "both"):
         if not shutil.which("ffmpeg"):
             sys.exit("ERRO: para MP3 instale o ffmpeg (Mac: brew install ffmpeg).")
-        mp3 = out.with_suffix(".mp3")
+        mp3 = out.parent / (out.name + ".mp3")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav),
                         "-codec:a", "libmp3lame", "-b:a", "192k", str(mp3)], check=True)
         files.append(mp3)
@@ -126,6 +127,7 @@ def load_presets() -> dict:
 
 
 def slug(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40] or "audio"
 
 

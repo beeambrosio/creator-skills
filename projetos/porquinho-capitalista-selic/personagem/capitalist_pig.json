@@ -1,0 +1,178 @@
+{
+  "character_name": "The Capitalist Pig",
+  "image_type": "High-quality 3D cartoon character",
+  "character_consistency": {
+    "identity_lock": "strict",
+    "reference_image_priority": "maximum",
+    "preserve_facial_features": true,
+    "preserve_body_proportions": true,
+    "preserve_clothing": true,
+    "preserve_accessories": true,
+    "preserve_colors": true,
+    "preserve_textures": true,
+    "allow_character_redesign": false
+  },
+  "character": {
+    "species": "Anthropomorphic pig",
+    "gender": "Male",
+    "personality": "Friendly, charismatic, intelligent, confident and approachable",
+    "body": {
+      "shape": "Short, chubby and rounded",
+      "belly": "Large and rounded",
+      "arms": "Short and rounded",
+      "legs": "Short and thick",
+      "hands": "Soft rounded cartoon fingers",
+      "skin_color": "Warm salmon pink",
+      "skin_texture": "Soft, subtly textured 3D skin"
+    },
+    "face": {
+      "shape": "Large, round and symmetrical",
+      "cheeks": "Full and rounded",
+      "snout": {
+        "shape": "Wide rounded oval",
+        "color": "Slightly darker salmon pink",
+        "nostrils": "Two vertical oval nostrils"
+      },
+      "eyes": {
+        "size": "Large and expressive",
+        "color": "Warm dark brown",
+        "pupils": "Black with natural light reflections"
+      },
+      "eyebrows": {
+        "color": "Dark brown",
+        "shape": "Thick and gently curved"
+      },
+      "ears": {
+        "size": "Large",
+        "shape": "Soft, floppy pig ears",
+        "position": "Top of the head",
+        "inner_color": "Warm darker pink"
+      },
+      "mouth": {
+        "expression": "Friendly open smile",
+        "position": "Open naturally as if speaking",
+        "tongue": "Visible pink tongue",
+        "teeth": "Subtle upper teeth"
+      }
+    },
+    "clothing": {
+      "suit": {
+        "color": "Dark charcoal brown",
+        "style": "Classic tailored business suit",
+        "texture": "Subtle woven fabric",
+        "cuff_buttons": "Two small gold buttons"
+      },
+      "shirt": {
+        "color": "Warm off-white",
+        "style": "Classic formal shirt"
+      },
+      "tie": {
+        "color": "Deep vibrant red",
+        "style": "Classic necktie",
+        "texture": "Subtle woven fabric"
+      },
+      "trousers": {
+        "color": "Matching dark charcoal brown",
+        "fit": "Rounded and tailored"
+      },
+      "shoes": {
+        "color": "Dark brown",
+        "material": "Polished leather",
+        "style": "Classic formal dress shoes"
+      }
+    },
+    "accessories": {
+      "glasses": {
+        "shape": "Large rectangular frames with rounded corners",
+        "color": "Dark brown",
+        "material": "Thick acetate",
+        "lenses": "Clear"
+      },
+      "lapel_pin": {
+        "design": "Ascending financial bar chart with upward arrow",
+        "color": "Metallic gold",
+        "position": "Lapel on the viewer's left"
+      },
+      "watch": {
+        "color": "Metallic gold",
+        "style": "Classic luxury wristwatch",
+        "position": "Wrist on the viewer's left"
+      },
+      "pocket_square": {
+        "color": "Off-white",
+        "style": "Folded triangular pocket square"
+      }
+    }
+  },
+  "pose": {
+    "body_position": "Standing naturally",
+    "body_orientation": "Front-facing",
+    "arms": "Relaxed alongside the body",
+    "hands": "Naturally relaxed",
+    "head_position": "Straight and upright",
+    "eye_direction": "Looking directly at the camera",
+    "facial_expression": "Friendly and engaging",
+    "mouth_position": "Open as if speaking"
+  },
+  "visual_style": {
+    "art_style": "Premium cinematic 3D cartoon animation",
+    "rendering": "High-quality CGI",
+    "materials": "Soft realistic textures",
+    "lighting": "Soft warm studio lighting",
+    "shadows": "Soft and natural",
+    "color_palette": "Warm pink, charcoal brown, red, off-white and gold",
+    "detail_level": "High",
+    "finish": "Polished animated movie quality"
+  },
+  "camera": {
+    "framing": "Full body",
+    "angle": "Straight-on frontal view",
+    "height": "Eye level",
+    "perspective": "Minimal distortion",
+    "composition": "Centered character",
+    "camera_lock": true
+  },
+  "output": {
+    "format": "PNG",
+    "background": "Transparent alpha channel",
+    "aspect_ratio": "10:11",
+    "resolution": "High resolution",
+    "full_body_visible": true,
+    "no_cropping": true,
+    "no_background_objects": true,
+    "no_text": true,
+    "no_watermark": true
+  },
+  "generation_rules": {
+    "use_original_reference_image": true,
+    "maintain_exact_character_identity": true,
+    "maintain_same_character_scale": true,
+    "maintain_same_rendering_style": true,
+    "maintain_same_lighting": true,
+    "maintain_same_camera_position": true,
+    "only_modify_requested_pose_and_expression": true
+  },
+  "negative_prompt": [
+    "Character redesign",
+    "Different facial features",
+    "Different body proportions",
+    "Different skin color",
+    "Different glasses",
+    "Different clothing",
+    "Missing accessories",
+    "Extra accessories",
+    "Different art style",
+    "2D illustration",
+    "Photorealistic animal",
+    "Distorted anatomy",
+    "Extra fingers",
+    "Deformed hands",
+    "Asymmetrical eyes",
+    "Cropped body",
+    "Harsh lighting",
+    "Background objects",
+    "Visible checkerboard pattern",
+    "Text",
+    "Watermark"
+  ]
+}
