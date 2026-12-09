@@ -397,17 +397,17 @@ const POSES = {
 // ---------- scenes
 const SCENES = [
   {bg:'b1', head:'RESERVA DE EMERGÊNCIA', sub:'', big:'', pose:'point', prop:null, pig:{x:540,y:1380,s:1.5},
-   chunks:[['Quanto você precisa guardar <b>antes de investir</b>?',2.6],['Antes de tudo, vem a <b>reserva de emergência</b>.',2.6],['Bora calcular a sua. 🐷',1.8]]},
+   chunks:[['Quanto você precisa guardar <b>antes de investir</b>?',2.97],['Antes de tudo, vem a <b>reserva de emergência</b>.',2.85],['Bora calcular a sua. 🐷',1.4]]},
   {bg:'b2', head:'O QUE É', sub:'dinheiro pra imprevistos', big:'', pose:'present', prop:'e2', pig:{x:300,y:1390,s:1.25},
-   chunks:[['É um dinheiro só pra <b>imprevistos</b>:',2.2],['carro quebrou, problema de saúde, perdeu o emprego.',3],['Ela evita que você <b>se endivide</b>.',2.2]]},
+   chunks:[['É um dinheiro só pra <b>imprevistos</b>:',2.4],['carro quebrou, problema de saúde, perdeu o emprego.',3.34],['Ela evita que você <b>se endivide</b>.',2.07]]},
   {bg:'b3', head:'QUANTO GUARDAR', sub:'a conta', big:'', pose:'point', prop:'e3', pig:{x:780,y:1390,s:1.2},
-   chunks:[['A conta não é um valor fixo:',1.8],['pega quanto você <b>gasta por mês</b>',2],['e multiplica por <b>6</b>.',1.6]]},
+   chunks:[['A conta não é um valor fixo:',1.88],['pega quanto você <b>gasta por mês</b>',2.16],['e multiplica por <b>6</b>.',2.45]]},
   {bg:'b5', head:'EXEMPLO', sub:'', big:'', pose:'present', prop:'e4', pig:{x:300,y:1390,s:1.25},
-   chunks:[['Gasta <b>R$ 2.500</b> por mês?',2],['Sua reserva é de <b>R$ 15 mil</b>.',2],['Autônomo? Melhor mirar em <b>12 meses</b> de gastos.',2.8]]},
+   chunks:[['Gasta <b>R$ 2.500</b> por mês?',2.62],['Sua reserva é de <b>R$ 15 mil</b>.',2.37],['Autônomo? Melhor mirar em <b>12 meses</b> de gastos.',4.22]]},
   {bg:'b2', head:'ONDE GUARDAR', sub:'seguro e com liquidez', big:'', pose:'point', prop:'e5', pig:{x:780,y:1390,s:1.2},
-   chunks:[['Ela precisa de <b>segurança</b> e <b>liquidez diária</b>,',2.6],['pra você sacar no dia em que precisar.',2.2],['Por exemplo: <b>Tesouro Selic</b> ou <b>CDB com liquidez diária</b>.',3.2]]},
+   chunks:[['Ela precisa de <b>segurança</b> e <b>liquidez diária</b>,',2.61],['pra você sacar no dia em que precisar.',2.45],['Por exemplo: <b>Tesouro Selic</b> ou <b>CDB com liquidez diária</b>.',3.94]]},
   {bg:'b1', head:'DEPOIS DISSO', sub:'aí sim, bora', big:'INVESTIR', pose:'open', prop:'p7', pig:{x:540,y:1400,s:1.22},
-   chunks:[['Não tem tudo agora? Tudo bem:',2],['comece com o que der, <b>todo mês</b>.',2.2],['Me segue pra aprender a investir! 🐷',2.2]]},
+   chunks:[['Não tem tudo agora? Tudo bem:',2.1],['comece com o que der, <b>todo mês</b>.',2.53],['Me segue pra aprender a investir! 🐷',1.78]]},
 ];
 let acc=0;
 for(const s of SCENES){ s.start=acc; s.dur=s.chunks.reduce((a,c)=>a+c[1],0); s.end=acc+s.dur; acc=s.end; }
