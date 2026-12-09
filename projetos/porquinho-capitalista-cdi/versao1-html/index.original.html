@@ -424,7 +424,7 @@ const easeOut = t=>1-Math.pow(1-t,3);
 // ---------- poses: [shoulder, elbow] in degrees (0 = straight down; + = toward viewer's left)
 const POSES = {
   rest:   {L:[14,4],  R:[-14,-4], hL:'fist', hR:'fist', brow:0,  tilt:0},
-  point:  {L:[130,40],R:[-14,-4], hL:'point',hR:'fist', brow:1,  tilt:-3},
+  point:  {L:[135,36],R:[-14,-4], hL:'open', hR:'fist', brow:1,  tilt:-3}, // open hand: a lone raised finger can read as an obscene gesture
   open:   {L:[72,38], R:[-72,-38],hL:'open', hR:'open', brow:.4, tilt:0},
   present:{L:[14,4],  R:[-98,-14],hL:'fist', hR:'open', brow:.3, tilt:4},
   drive:  {L:[-8,-74],R:[8,74],   hL:'fist', hR:'fist', brow:.6, tilt:0},
