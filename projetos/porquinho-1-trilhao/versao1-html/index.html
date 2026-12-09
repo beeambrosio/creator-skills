@@ -397,17 +397,17 @@ const POSES = {
 // ---------- scenes
 const SCENES = [
   {bg:'b1', head:'1 TRILHÃO', sub:'', big:'', pose:'point', prop:null, pig:{x:540,y:1380,s:1.5},
-   chunks:[['Imagina acordar com <b>R$ 1 trilhão</b> na conta.',2.6],['Parece só mais um número...',1.8],['mas é um número <b>gigante</b>. 🐷',2]]},
+   chunks:[['Imagina acordar com <b>R$ 1 trilhão</b> na conta.',4.27],['Parece só mais um número...',1.95],['mas é um número <b>gigante</b>. 🐷',2.67]]},
   {bg:'b2', head:'QUANTOS ZEROS?', sub:'', big:'', pose:'present', prop:'t2', pig:{x:300,y:1390,s:1.25},
-   chunks:[['São <b>12 zeros</b>.',1.6],['É mil bilhões,',1.6],['ou <b>um milhão de milhões</b>!',2]]},
+   chunks:[['São <b>12 zeros</b>.',1.77],['É mil bilhões,',2.63],['ou <b>um milhão de milhões</b>!',2.21]]},
   {bg:'b3', head:'GASTANDO', sub:'R$ 1 milhão por dia', big:'', pose:'point', prop:'t3', pig:{x:780,y:1390,s:1.2},
-   chunks:[['Se você gastasse <b>R$ 1 milhão por dia</b>,',2.4],['todo santo dia,',1.4],['ia levar mais de <b>2.700 anos</b> pra acabar!',2.6]]},
+   chunks:[['Se você gastasse <b>R$ 1 milhão por dia</b>,',3.32],['todo santo dia,',1.97],['ia levar mais de <b>2.700 anos</b> pra acabar!',4.26]]},
   {bg:'b5', head:'CONTANDO', sub:'R$ 1 por segundo', big:'', pose:'present', prop:'t4', pig:{x:300,y:1390,s:1.25},
-   chunks:[['E se contasse <b>R$ 1 por segundo</b>, sem parar,',2.6],['nem pra dormir,',1.4],['levaria uns <b>31 mil anos</b>.',2]]},
+   chunks:[['E se contasse <b>R$ 1 por segundo</b>, sem parar,',3.96],['nem pra dormir,',1.78],['levaria uns <b>31 mil anos</b>.',2.96]]},
   {bg:'b2', head:'A PILHA', sub:'em notas de R$ 100', big:'', pose:'point', prop:'t5', pig:{x:780,y:1390,s:1.2},
-   chunks:[['Em notas de <b>R$ 100</b>, são <b>10 bilhões de notas</b>.',3],['Empilhadas, dariam uns <b>1.000 km</b> de altura,',2.6],['mais alto que a <b>Estação Espacial</b>! 🚀',2.4]]},
+   chunks:[['Em notas de <b>R$ 100</b>, são <b>10 bilhões de notas</b>.',3.63],['Empilhadas, dariam uns <b>1.000 km</b> de altura,',3.28],['mais alto que a <b>Estação Espacial</b>! 🚀',2.42]]},
   {bg:'b1', head:'E VOCÊ?', sub:'tudo começa com', big:'R$ 1', pose:'open', prop:'p7', pig:{x:540,y:1400,s:1.22},
-   chunks:[['Ninguém precisa de um trilhão.',1.8],['Mas todo patrimônio começa com o <b>primeiro real</b> guardado.',3.2],['Me segue pra mais curiosidades! 🐷',2.2]]},
+   chunks:[['Ninguém precisa de um trilhão.',1.82],['Mas todo patrimônio começa com o <b>primeiro real</b> guardado.',3.97],['Me segue pra mais curiosidades! 🐷',2.11]]},
 ];
 let acc=0;
 for(const s of SCENES){ s.start=acc; s.dur=s.chunks.reduce((a,c)=>a+c[1],0); s.end=acc+s.dur; acc=s.end; }
