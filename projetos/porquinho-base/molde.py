@@ -30,6 +30,9 @@ def bank(id_: str, flag: bool = False) -> str:
 
 
 def pill(id_, txt, w, fill="url(#gWhiteCard)", col="#3b2a22", fs=44, stroke="#d9c3a0"):
+    # grow to fit the text (Archivo Black is ~0.6 em per character; emoji ~1.1 em)
+    emo = sum(1 for ch in txt if ord(ch) > 0x2000)
+    w = max(w, (len(txt) - emo) * fs * 0.6 + emo * fs * 1.1 + 70)
     return (f'<g id="{id_}" filter="url(#softS)"><rect x="{-w/2}" y="-46" width="{w}" height="92" rx="46" fill="{fill}" stroke="{stroke}" stroke-width="3"/>'
             f'<text x="0" y="2" text-anchor="middle" dominant-baseline="central" {FT} font-size="{fs}" fill="{col}">{txt}</text></g>')
 

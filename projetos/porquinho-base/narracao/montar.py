@@ -5,6 +5,8 @@ import os
 W = sys.argv[1]; src = f"{W}/{sys.argv[2]}"
 os.makedirs(f"{W}/narracao/falas", exist_ok=True)
 LEAD, PAD = 0.12, 0.45
+_blk = open(f"{W}/versao1-html/index.original.html").read().split("const SCENES = [")[1].split("];")[0]
+N = len(re.findall(r"\['((?:[^'\\]|\\.)*)',\s*([\d.]+)\]", _blk))  # spoken lines in this video
 log = subprocess.run(["ffmpeg","-hide_banner","-i",src,"-af","silencedetect=noise=-40dB:d=0.3","-f","null","-"],capture_output=True,text=True).stderr
 starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", log)]
 ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", log) and [m[0] for m in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", log)]]
@@ -15,9 +17,9 @@ if os.path.exists(cortes):  # cut points chosen/checked by hand (see COMO-FAZER.
     cuts = [0.0] + json.load(open(cortes)) + [total]
 else:
     sil = [(s, e) for s, e, d in zip(starts, ends, durs) if d >= 0.8 and e < total - 0.05]
-    assert len(sil) == 20, f"achei {len(sil)} pausas longas, preciso de 20: crie narracao/cortes.json"
+    assert len(sil) == N - 1, f"achei {len(sil)} pausas longas, preciso de {N - 1}: crie narracao/cortes.json"
     cuts = [0.0] + [(s + e) / 2 for s, e in sil] + [total]
-assert len(cuts) == 22
+assert len(cuts) == N + 1, f"cortes.json tem {len(cuts) - 2} cortes, preciso de {N - 1}"
 html_p = f"{W}/versao1-html/index.html"
 css = "@font-face{font-family:'Archivo Black';src:url(fonts/archivo-black-latin-400-normal.woff2) format('woff2');}\n"
 for w in [400,500,600,700,800,900]:
