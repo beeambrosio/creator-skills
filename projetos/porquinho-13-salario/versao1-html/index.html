@@ -406,8 +406,8 @@ const SCENES = [
    chunks:[['Terceiro: lembra que <b>janeiro</b> vem aí.',2.69],['<b>IPVA</b>, <b>IPTU</b>, material escolar...',3.26],['Separa uma parte pra não começar o ano <b>no vermelho</b>.',3.47]]},
   {bg:'b6', head:'ATENÇÃO!', sub:'segunda parcela', big:'', pose:'point', prop:'s5', pig:{x:780,y:1390,s:1.2},
    chunks:[['Ah, e fica esperto:',1.74],['a <b>segunda parcela</b> vem menor,',1.89],['porque é nela que descontam o <b>INSS</b> e o <b>Imposto de Renda</b>.',3.5]]},
-  {bg:'b1', head:'E OS PRESENTES?', sub:'pode, mas com', big:'LIMITE', pose:'thumb', prop:'p7', pig:{x:540,y:1400,s:1.22},
-   chunks:[['E os presentes? Pode sim,',2.17],['mas define um <b>limite</b> antes de sair comprando.',2.92],['Me segue pra mais dicas de dinheiro! 🐷',2.2]]},
+  {bg:'b1', head:'E OS PRESENTES?', sub:'pode, mas com', big:'LIMITE', pose:'open', prop:'p7', pig:{x:540,y:1400,s:1.22},
+   chunks:[['E os presentes? Pode sim,',2.17],['mas define um <b>limite</b> antes de sair comprando.',2.92],['Me segue pra mais dicas de dinheiro! 🐷',1.95]]},
 ];
 let acc=0;
 for(const s of SCENES){ s.start=acc; s.dur=s.chunks.reduce((a,c)=>a+c[1],0); s.end=acc+s.dur; acc=s.end; }

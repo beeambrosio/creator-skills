@@ -19,6 +19,8 @@ else:
     sil = [(s, e) for s, e, d in zip(starts, ends, durs) if d >= 0.8 and e < total - 0.05]
     assert len(sil) == N - 1, f"achei {len(sil)} pausas longas, preciso de {N - 1}: crie narracao/cortes.json"
     cuts = [0.0] + [(s + e) / 2 for s, e in sil] + [total]
+# Gemini TTS ends every narration with a ~0.2 s noise burst: drop the last 0.25 s
+cuts[-1] = total - 0.25
 assert len(cuts) == N + 1, f"cortes.json tem {len(cuts) - 2} cortes, preciso de {N - 1}"
 html_p = f"{W}/versao1-html/index.html"
 css = "@font-face{font-family:'Archivo Black';src:url(fonts/archivo-black-latin-400-normal.woff2) format('woff2');}\n"

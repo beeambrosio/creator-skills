@@ -63,6 +63,8 @@ function tr(id,x,y,sc=1,rot=0){ $(id).setAttribute('transform',`translate(${x},$
 
 def build(scenes_js: str, props_svg: str, draw_js: str, prop_ids: list[str], out: Path) -> None:
     h = base_html()
+    # the thumbs-up hand is so small on screen that it reads as a raised middle finger: use open arms instead
+    scenes_js = scenes_js.replace("pose:'thumb'", "pose:'open'")
     h = re.sub(r"const SCENES = \[.*?\n\];", lambda m: scenes_js.strip(), h, count=1, flags=re.S)
     idx = h.index('<g id="particles"></g>')
     close = h.rindex("</g>", 0, idx)  # end of propsBack

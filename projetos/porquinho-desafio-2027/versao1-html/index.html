@@ -406,8 +406,8 @@ const SCENES = [
    chunks:[['O segredo é deixar <b>no automático</b>:',2.61],['agenda um <b>Pix</b> pra você mesmo',2.12],['no dia que o salário cai. 📲',1.65]]},
   {bg:'b2', head:'DEIXA RENDER', sub:'não deixa parado', big:'', pose:'point', prop:'d5', pig:{x:780,y:1390,s:1.2},
    chunks:[['E não deixa o dinheiro parado na conta!',2.2],['Coloca num <b>Tesouro Selic</b> ou num <b>CDB com liquidez diária</b>.',4.33],['Os juros te ajudam a chegar lá <b>mais rápido</b>.',2.29]]},
-  {bg:'b1', head:'TOPA O DESAFIO?', sub:'meta de 2027', big:'R$ 7 MIL', pose:'thumb', prop:'p7', pig:{x:540,y:1400,s:1.22},
-   chunks:[['Começa já na <b>primeira semana</b> de janeiro.',2.53],['Comenta <b>EU TOPO</b> se você tá dentro!',2.41],['E me segue pra mais desafios! 🐷',2.18]]},
+  {bg:'b1', head:'TOPA O DESAFIO?', sub:'meta de 2027', big:'R$ 7 MIL', pose:'open', prop:'p7', pig:{x:540,y:1400,s:1.22},
+   chunks:[['Começa já na <b>primeira semana</b> de janeiro.',2.53],['Comenta <b>EU TOPO</b> se você tá dentro!',2.41],['E me segue pra mais desafios! 🐷',1.93]]},
 ];
 let acc=0;
 for(const s of SCENES){ s.start=acc; s.dur=s.chunks.reduce((a,c)=>a+c[1],0); s.end=acc+s.dur; acc=s.end; }

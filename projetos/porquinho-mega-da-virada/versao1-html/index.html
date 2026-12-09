@@ -406,8 +406,8 @@ const SCENES = [
    chunks:[['Depois, procura <b>profissionais</b>:',3.19],['um <b>advogado</b> e um <b>planejador financeiro</b>.',2.81],['Dinheiro grande sem plano <b>some rápido</b>.',3.1]]},
   {bg:'b3', head:'SÓ DE JUROS', sub:'simulação', big:'', pose:'present', prop:'m5', pig:{x:300,y:1390,s:1.25},
    chunks:[['Agora olha que doideira:',1.78],['R$ 1 bilhão no <b>Tesouro Selic</b>, com a Selic de hoje,',4.28],['renderia uns <b>R$ 9 milhões por mês</b>, já descontado o imposto.',4.89]]},
-  {bg:'b1', head:'O SORTEIO', sub:'1º de janeiro às', big:'11H', pose:'thumb', prop:'p7', pig:{x:540,y:1400,s:1.22},
-   chunks:[['O sorteio é dia <b>1º de janeiro</b>, às 11 da manhã.',3.8],['Comenta o que <b>você</b> faria com o prêmio!',1.97],['E me segue pra mais contas assim! 🐷',2.06]]},
+  {bg:'b1', head:'O SORTEIO', sub:'1º de janeiro às', big:'11H', pose:'open', prop:'p7', pig:{x:540,y:1400,s:1.22},
+   chunks:[['O sorteio é dia <b>1º de janeiro</b>, às 11 da manhã.',3.8],['Comenta o que <b>você</b> faria com o prêmio!',1.97],['E me segue pra mais contas assim! 🐷',1.81]]},
 ];
 let acc=0;
 for(const s of SCENES){ s.start=acc; s.dur=s.chunks.reduce((a,c)=>a+c[1],0); s.end=acc+s.dur; acc=s.end; }
