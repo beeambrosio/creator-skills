@@ -14,7 +14,7 @@ SCENES = r"""const SCENES = [
   {bg:'b3', head:'POR DIA', sub:'menos de', big:'', pose:'point', prop:'d3', pig:{x:780,y:1390,s:1.2},
    chunks:[['Isso dá menos de <b>R$ 20 por dia</b>.',2.4],['Um lanche aqui, um delivery ali...',2.2],['e o dinheiro <b>aparece</b>.',1.8]]},
   {bg:'b5', head:'NO AUTOMÁTICO', sub:'Pix agendado', big:'', pose:'present', prop:'d4', pig:{x:300,y:1390,s:1.25},
-   chunks:[['O segredo é deixar <b>no automático</b>:',2.4],['agenda um <b>Pix</b> pra você mesmo',2],['no dia que o salário cai. 📲',2]]},
+   chunks:[['O segredo é deixar <b>no automático</b>:',2.4],['agenda um <b>Pix</b> pra você mesmo no dia',2.4],['que o salário cai. 📲',1.6]]},
   {bg:'b2', head:'DEIXA RENDER', sub:'não deixa parado', big:'', pose:'point', prop:'d5', pig:{x:780,y:1390,s:1.2},
    chunks:[['E não deixa o dinheiro parado na conta!',2.4],['Coloca num <b>Tesouro Selic</b> ou num <b>CDB com liquidez diária</b>.',3.4],['Os juros te ajudam a chegar lá <b>mais rápido</b>.',2.6]]},
   {bg:'b1', head:'TOPA O DESAFIO?', sub:'meta de 2027', big:'R$ 7 MIL', pose:'thumb', prop:'p7', pig:{x:540,y:1400,s:1.22},

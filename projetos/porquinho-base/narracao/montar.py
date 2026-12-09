@@ -12,9 +12,19 @@ starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", log)]
 ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", log) and [m[0] for m in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", log)]]
 durs = [float(m[1]) for m in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", log)]
 total = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",src]))
+import numpy as np
+_pcm = np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",src,"-f","s16le","-ac","1","-ar","16000","-"],capture_output=True).stdout,np.int16).astype(float)
+_fr = 160  # 10 ms frames
+_lv = 20*np.log10(np.sqrt((_pcm[:len(_pcm)//_fr*_fr].reshape(-1,_fr)**2).mean(1))+1e-9)
+def snap(t, reach=0.6):
+    """Move a cut to the middle of the quietest stretch near t, so it never splits a word (a split word sounds like the voice glitching)."""
+    i = int(t*100); lo, hi = max(0, i-int(reach*100)), min(len(_lv)-1, i+int(reach*100))
+    sm = np.convolve(_lv, np.ones(8)/8, mode="same")  # 80 ms smoothing: prefer real pauses over a single quiet frame
+    seg = sm[lo:hi+1] + np.abs(np.arange(lo, hi+1)-i)*0.02  # slight preference for staying close
+    return (lo + int(np.argmin(seg)))/100
 cortes = os.path.join(os.path.dirname(src), "cortes.json")
 if os.path.exists(cortes):  # cut points chosen/checked by hand (see COMO-FAZER.md)
-    cuts = [0.0] + json.load(open(cortes)) + [total]
+    cuts = [0.0] + [snap(c) for c in json.load(open(cortes))] + [total]
 else:
     sil = [(s, e) for s, e, d in zip(starts, ends, durs) if d >= 0.8 and e < total - 0.05]
     assert len(sil) == N - 1, f"achei {len(sil)} pausas longas, preciso de {N - 1}: crie narracao/cortes.json"
