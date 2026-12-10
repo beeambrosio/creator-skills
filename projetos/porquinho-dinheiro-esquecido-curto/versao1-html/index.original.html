@@ -400,11 +400,13 @@ const POSES = {
 // ---------- scenes
 const SCENES = [
   {bg:'b1', head:'DINHEIRO ESQUECIDO', sub:'', big:'', pose:'point', prop:null, pig:{x:540,y:1380,s:1.5},
-   chunks:[['Você pode ter <b>dinheiro esquecido</b> no banco!',2.4],['E dá pra consultar <b>de graça</b>,',1.8]]},
+   chunks:[['Você pode ter <b>dinheiro esquecido</b> no banco!',2.4]]},
   {bg:'b3', head:'ONDE CONSULTAR', sub:'só no site oficial', big:'', pose:'point', prop:'g3', pig:{x:780,y:1390,s:1.2},
-   chunks:[['<b>valoresareceber.bcb.gov.br</b>',3],['e digita seu <b>CPF</b> e sua data de nascimento.',2.6]]},
+   chunks:[['Entra só no site oficial do <b>Banco Central</b>:',2.4],['<b>valoresareceber.bcb.gov.br</b>',3]]},
   {bg:'b6', head:'CUIDADO!', sub:'golpe na área', big:'', pose:'point', prop:'g5', pig:{x:780,y:1390,s:1.2},
-   chunks:[['O Banco Central <b>não manda link</b> nem mensagem.',2.4],['E o serviço é <b>de graça</b>:',1.6],['quem cobra taxa pra resgatar é <b>golpista</b>! 🚨',2.6]]},
+   chunks:[['O Banco Central <b>não manda link</b> nem mensagem.',2.4],['quem cobra taxa pra resgatar é <b>golpista</b>! 🚨',2.6]]},
+  {bg:'b1', head:'CONFERE HOJE', sub:'e me conta:', big:'ACHOU?', pose:'open', prop:'p7', pig:{x:540,y:1400,s:1.22},
+   chunks:[['E me segue pra mais dicas! 🐷',2]]},
 ];
 let acc=0;
 for(const s of SCENES){ s.start=acc; s.dur=s.chunks.reduce((a,c)=>a+c[1],0); s.end=acc+s.dur; acc=s.end; }

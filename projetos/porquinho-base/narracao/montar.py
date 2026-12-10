@@ -5,6 +5,7 @@ import os
 W = sys.argv[1]; src = f"{W}/{sys.argv[2]}"
 os.makedirs(f"{W}/narracao/falas", exist_ok=True)
 LEAD, PAD = 0.12, 0.45
+HOLD = 1.5  # the last scene stays on screen this long after the last word, so the video doesn't end abruptly
 _blk = open(f"{W}/versao1-html/index.original.html").read().split("const SCENES = [")[1].split("];")[0]
 N = len(re.findall(r"\['((?:[^'\\]|\\.)*)',\s*([\d.]+)\]", _blk))  # spoken lines in this video
 log = subprocess.run(["ffmpeg","-hide_banner","-i",src,"-af","silencedetect=noise=-40dB:d=0.3","-f","null","-"],capture_output=True,text=True).stderr
@@ -46,7 +47,7 @@ def repl(m):
     subprocess.run(["ffmpeg","-y","-loglevel","error","-ss",str(a),"-to",str(b),"-i",src,"-af",
       "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse",out],check=True)
     d = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",out]))
-    slot = round(d + PAD, 2); segs.append((out, d, slot)); i += 1
+    slot = round(d + PAD + (HOLD if i == len(cuts) - 2 else 0), 2); segs.append((out, d, slot)); i += 1
     return f"['{m.group(1)}',{slot}]"
 newblock = re.sub(r"\['((?:[^'\\]|\\.)*)',\s*([\d.]+)\]", repl, block)
 open(html_p, "w").write(html.replace(block, newblock))

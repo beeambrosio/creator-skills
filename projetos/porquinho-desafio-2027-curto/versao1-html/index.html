@@ -399,9 +399,9 @@ const SCENES = [
   {bg:'b1', head:'DESAFIO 2027', sub:'', big:'', pose:'point', prop:null, pig:{x:540,y:1380,s:1.5},
    chunks:[['Dá pra juntar <b>R$ 7 mil</b> em 2027',3.62],['mesmo ganhando pouco?',1.63],['Dá sim! Olha a conta. 🐷',1.81]]},
   {bg:'b2', head:'A CONTA', sub:'por semana', big:'', pose:'present', prop:'d2', pig:{x:300,y:1390,s:1.25},
-   chunks:[['Guarde <b>R$ 135 por semana</b>.',2.95],['O ano tem <b>52 semanas</b>.',2.53],['No fim, são <b>R$ 7.020</b>! 💰',3.01]]},
+   chunks:[['Guarde <b>R$ 135 por semana</b>.',2.95],['No fim, são <b>R$ 7.020</b>! 💰',3.01]]},
   {bg:'b1', head:'TOPA O DESAFIO?', sub:'meta de 2027', big:'R$ 7 MIL', pose:'open', prop:'p7', pig:{x:540,y:1400,s:1.22},
-   chunks:[['Comenta <b>EU TOPO</b> se você tá dentro!',2.41],['E me segue pra mais desafios! 🐷',1.93]]},
+   chunks:[['Comenta <b>EU TOPO</b> se você tá dentro!',2.41],['E me segue pra mais desafios! 🐷',3.43]]},
 ];
 let acc=0;
 for(const s of SCENES){ s.start=acc; s.dur=s.chunks.reduce((a,c)=>a+c[1],0); s.end=acc+s.dur; acc=s.end; }
