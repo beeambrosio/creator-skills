@@ -32,3 +32,18 @@ def bigtxt(id_, txt, fs, col="#3b2a22", y=0):
     from molde import FT
     return (f'<g id="{id_}"><text x="0" y="{y}" text-anchor="middle" dominant-baseline="central" {FT} font-size="{fs}" fill="{col}" '
             f'stroke="#fff" stroke-width="10" paint-order="stroke">{txt}</text></g>')
+
+
+def warn(id_):
+    from molde import FT
+    return (f'<g id="{id_}" filter="url(#soft)"><path d="M0 -130 L145 120 L-145 120 Z" fill="#f4c430" stroke="#b47f0b" stroke-width="10" stroke-linejoin="round"/>'
+            f'<text x="0" y="38" text-anchor="middle" dominant-baseline="central" {FT} font-size="130" fill="#3b2a22">!</text></g>')
+
+
+def calc(id_, l1, l2, l3="", fs=76, w=460, h=380):
+    """A white card with a small label, a big line and a green result line."""
+    from molde import FT, FM, card
+    inner = (f'<text x="0" y="-110" text-anchor="middle" dominant-baseline="central" {FM} font-size="34" fill="#7a6a5e">{l1}</text>'
+             f'<text x="0" y="0" text-anchor="middle" dominant-baseline="central" {FT} font-size="{fs}" fill="#3b2a22">{l2}</text>'
+             f'<text x="0" y="110" text-anchor="middle" dominant-baseline="central" {FT} font-size="52" fill="#16a34a">{l3}</text>')
+    return card(id_, inner, w, h)
