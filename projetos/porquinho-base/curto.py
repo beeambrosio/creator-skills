@@ -17,6 +17,8 @@ if (OUT / "versao1-html").exists():
     shutil.rmtree(OUT / "versao1-html")
 shutil.copytree(W / "versao1-html", OUT / "versao1-html", ignore=shutil.ignore_patterns("index.html"))
 html = (W / "versao1-html" / "index.original.html").read_text()
+html = html.replace('function chunkStart(s,k){ let a=0; for(let i=0;i<k;i++) a+=s.chunks[i][1]; return a; }',
+                    'function chunkStart(s,k){ const n=s.chunks.length; let a=0; for(let i=0;i<Math.min(k,n-1);i++) a+=s.chunks[i][1]; return k<n ? a : a+0.7*(k-n+1); } // scenes cut down to fewer lines (short versions): later items pop in one after another')  # same fix as molde.py, for pages built before it
 block = html.split("const SCENES = [")[1].split("];")[0]
 scenes = re.findall(r"\n  \{bg:.*?\]\]\},", block, re.S)
 chunk_re = r"\['((?:[^'\\]|\\.)*)',\s*([\d.]+)\]"

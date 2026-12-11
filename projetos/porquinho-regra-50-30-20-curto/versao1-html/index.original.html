@@ -505,7 +505,7 @@ function poseAt(t){
 }
 
 
-function chunkStart(s,k){ let a=0; for(let i=0;i<k;i++) a+=s.chunks[i][1]; return a; }
+function chunkStart(s,k){ const n=s.chunks.length; let a=0; for(let i=0;i<Math.min(k,n-1);i++) a+=s.chunks[i][1]; return k<n ? a : a+0.7*(k-n+1); } // scenes cut down to fewer lines (short versions): later items pop in one after another
 function tr(id,x,y,sc=1,rot=0){ $(id).setAttribute('transform',`translate(${x},${y}) rotate(${rot}) scale(${sc})`); }
 function drawExtra(s,lt,t,pin,fadeOut){
   ['h2','h3','h4','h5'].forEach(id=>$(id).setAttribute('opacity',0));
