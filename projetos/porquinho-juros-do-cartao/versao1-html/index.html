@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'Archivo Black';src:url(fonts/archivo-black-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Montserrat';font-weight:400;src:url(fonts/montserrat-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Montserrat';font-weight:500;src:url(fonts/montserrat-latin-500-normal.woff2) format('woff2');}
+@font-face{font-family:'Montserrat';font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2) format('woff2');}
+@font-face{font-family:'Montserrat';font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2) format('woff2');}
+@font-face{font-family:'Montserrat';font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2) format('woff2');}
+@font-face{font-family:'Montserrat';font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2) format('woff2');}
+
+  html,body{margin:0;padding:0;background:#000;}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Montserrat','Inter',sans-serif;}
+  svg{position:absolute;left:0;top:0;}
+  #headWrap{position:absolute;left:60px;right:60px;top:210px;text-align:center;}
+  #headline{font-family:'Archivo Black','Anton',sans-serif;font-size:92px;line-height:1.02;color:#3b2a22;letter-spacing:-1px;
+    text-shadow:0 5px 0 rgba(255,255,255,.75),0 10px 24px rgba(90,40,20,.18);transform-origin:50% 60%;}
+  #sub{margin-top:18px;font-weight:800;font-size:44px;color:#7a3b2e;transform-origin:50% 50%;}
+  #big{font-family:'Archivo Black',sans-serif;font-size:170px;line-height:1;margin-top:6px;
+    background:linear-gradient(180deg,#fff1a8 0%,#f4c430 45%,#c18a0e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 8px 0 #8a5d06) drop-shadow(0 18px 20px rgba(90,50,0,.35));transform-origin:50% 60%;}
+  #capWrap{position:absolute;left:70px;right:70px;top:1440px;display:flex;justify-content:center;}
+  #caption{background:#2f231d;color:#fff;font-weight:800;font-size:54px;line-height:1.22;text-align:center;
+    padding:26px 38px;border-radius:34px;box-shadow:0 14px 30px rgba(60,25,10,.35);transform-origin:50% 50%;max-width:900px;}
+  #caption b{color:#ffcf3a;}
+  #brand{position:absolute;left:0;right:0;top:120px;text-align:center;font-weight:800;font-size:30px;letter-spacing:6px;color:rgba(59,42,34,.55);}
+  #bar{position:absolute;left:0;top:0;height:10px;background:linear-gradient(90deg,#e2333a,#f4c430);}
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="world" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="gSkin" cx="42%" cy="35%" r="70%">
+    <stop offset="0" stop-color="#ffd0c0"/><stop offset=".55" stop-color="#f6a08f"/><stop offset="1" stop-color="#d9776b"/>
+  </radialGradient>
+  <radialGradient id="gSkinLimb" cx="40%" cy="30%" r="80%">
+    <stop offset="0" stop-color="#ffc6b5"/><stop offset="1" stop-color="#e0806f"/>
+  </radialGradient>
+  <radialGradient id="gSnout" cx="45%" cy="35%" r="70%">
+    <stop offset="0" stop-color="#f7a596"/><stop offset="1" stop-color="#d06a5d"/>
+  </radialGradient>
+  <linearGradient id="gEarIn" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#e98177"/><stop offset="1" stop-color="#c95e57"/>
+  </linearGradient>
+  <radialGradient id="gSuit" cx="40%" cy="30%" r="80%">
+    <stop offset="0" stop-color="#6a5850"/><stop offset=".6" stop-color="#4a3c35"/><stop offset="1" stop-color="#2f2621"/>
+  </radialGradient>
+  <linearGradient id="gSleeve" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#3a2f29"/><stop offset=".45" stop-color="#5e4d45"/><stop offset="1" stop-color="#352b26"/>
+  </linearGradient>
+  <linearGradient id="gLapel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5c4b43"/><stop offset="1" stop-color="#3d322c"/>
+  </linearGradient>
+  <linearGradient id="gTie" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f0434a"/><stop offset="1" stop-color="#a3161d"/>
+  </linearGradient>
+  <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff1a8"/><stop offset=".45" stop-color="#f4c430"/><stop offset="1" stop-color="#b47f0b"/>
+  </linearGradient>
+  <linearGradient id="gGoldH" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#b47f0b"/><stop offset=".5" stop-color="#ffe58a"/><stop offset="1" stop-color="#b47f0b"/>
+  </linearGradient>
+  <linearGradient id="gShoe" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6b4330"/><stop offset="1" stop-color="#2e1b12"/>
+  </linearGradient>
+  <linearGradient id="gShirt" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fffaf1"/><stop offset="1" stop-color="#e9dfcf"/>
+  </linearGradient>
+  <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ff5a5f"/><stop offset="1" stop-color="#b3141c"/>
+  </linearGradient>
+  <linearGradient id="gCar" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ff6a6e"/><stop offset=".5" stop-color="#e2333a"/><stop offset="1" stop-color="#9c1219"/>
+  </linearGradient>
+  <linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7cf0a0"/><stop offset="1" stop-color="#16a34a"/>
+  </linearGradient>
+  <linearGradient id="gWhiteCard" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1e8dc"/>
+  </linearGradient>
+  <!-- backgrounds -->
+  <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3d4"/><stop offset=".6" stop-color="#ffc9b0"/><stop offset="1" stop-color="#f7c27a"/></linearGradient>
+  <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6ee"/><stop offset="1" stop-color="#ffd3cb"/></linearGradient>
+  <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeedd"/><stop offset="1" stop-color="#ffcdb0"/></linearGradient>
+  <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#ffbe90"/><stop offset="1" stop-color="#f6a07c"/></linearGradient>
+  <linearGradient id="bg5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe8dc"/><stop offset="1" stop-color="#f6cf74"/></linearGradient>
+  <linearGradient id="bg6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3ea"/><stop offset="1" stop-color="#ffc8c4"/></linearGradient>
+  <radialGradient id="glow" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#5a2a18" flood-opacity=".25"/></filter>
+  <filter id="softS" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#5a2a18" flood-opacity=".25"/></filter>
+  <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+  <clipPath id="mouthClip"><path id="mouthClipPath" d=""/></clipPath>
+</defs>
+
+<!-- BACKGROUNDS -->
+<g id="bgs">
+  <rect width="1080" height="1920" fill="#ffe6da"/>
+  <rect id="b1" width="1080" height="1920" fill="url(#bg1)"/>
+  <rect id="b2" width="1080" height="1920" fill="url(#bg2)" opacity="0"/>
+  <g id="b3" opacity="0">
+    <rect width="1080" height="1920" fill="url(#bg3)"/>
+    <g fill="#f8c4a6" opacity=".8" filter="url(#blur8)">
+      <rect x="20" y="760" width="150" height="620" rx="10"/><rect x="190" y="880" width="120" height="500" rx="10"/>
+      <rect x="760" y="700" width="140" height="680" rx="10"/><rect x="920" y="840" width="160" height="540" rx="10"/>
+    </g>
+    <rect y="1330" width="1080" height="590" fill="#f3b493"/>
+  </g>
+  <g id="b4" opacity="0">
+    <rect width="1080" height="1920" fill="url(#bg4)"/>
+    <circle cx="540" cy="900" r="200" fill="#fff3c4" opacity=".8" filter="url(#blur8)"/>
+    <path d="M0 1080 Q 250 960 520 1060 T 1080 1020 L1080 1920 L0 1920Z" fill="#f0a27c"/>
+    <path d="M0 1160 Q 300 1080 600 1150 T 1080 1120 L1080 1920 L0 1920Z" fill="#e8916d"/>
+    <path d="M470 1100 L610 1100 L1080 1920 L0 1920Z" fill="#7d655b"/>
+    <path d="M532 1140 L548 1140 L560 1220 L520 1220Z M512 1290 L568 1290 L585 1420 L495 1420Z M480 1540 L600 1540 L630 1760 L450 1760Z" fill="#ffe08a"/>
+  </g>
+  <rect id="b5" width="1080" height="1920" fill="url(#bg5)" opacity="0"/>
+  <rect id="b6" width="1080" height="1920" fill="url(#bg6)" opacity="0"/>
+  <rect width="1080" height="1920" fill="url(#glow)"/>
+</g>
+
+<!-- PROPS BEHIND PIG -->
+<g id="propsBack">
+  <!-- p2: percent + orbit icons -->
+  <g id="p2" opacity="0">
+    <g id="p2in">
+      <g transform="translate(0,0)">
+        <text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black" font-size="280" fill="#8a5d06" transform="translate(8,14)">%</text>
+        <text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black" font-size="280" fill="#b47f0b" transform="translate(4,7)">%</text>
+        <text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black" font-size="280" fill="url(#gGold)">%</text>
+        <ellipse cx="-50" cy="-80" rx="26" ry="10" fill="#fff" opacity=".7" transform="rotate(-30 -50 -80)"/>
+      </g>
+      <g id="orbit"></g>
+    </g>
+  </g>
+  <!-- p3: bank + calendar -->
+  <g id="p3" opacity="0">
+    <g id="bank" filter="url(#soft)">
+      <path d="M-200 -150 L0 -260 L200 -150 Z" fill="url(#gWhiteCard)" stroke="#c9a46a" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="0" cy="-190" r="30" fill="url(#gGold)"/>
+      <text x="0" y="-189" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black" font-size="40" fill="#8a5d06">$</text>
+      <rect x="-190" y="-150" width="380" height="30" rx="6" fill="#f3e6d2"/>
+      <g fill="url(#gWhiteCard)" stroke="#d9c3a0" stroke-width="3">
+        <rect x="-165" y="-118" width="44" height="210" rx="8"/><rect x="-75" y="-118" width="44" height="210" rx="8"/>
+        <rect x="31" y="-118" width="44" height="210" rx="8"/><rect x="121" y="-118" width="44" height="210" rx="8"/>
+      </g>
+      <rect x="-210" y="92" width="420" height="28" rx="6" fill="#efdcc0"/>
+      <rect x="-230" y="120" width="460" height="30" rx="6" fill="#e5cba6"/>
+    </g>
+    <g id="cal" filter="url(#soft)">
+      <rect x="-150" y="-130" width="300" height="270" rx="28" fill="url(#gWhiteCard)"/>
+      <path d="M-150 -102 Q-150 -130 -122 -130 L122 -130 Q150 -130 150 -102 L150 -60 L-150 -60Z" fill="url(#gRed)"/>
+      <rect x="-90" y="-150" width="16" height="44" rx="8" fill="#7a3b2e"/><rect x="74" y="-150" width="16" height="44" rx="8" fill="#7a3b2e"/>
+      <g id="calDots"></g>
+    </g>
+  </g>
+  <!-- p4: traffic lights -->
+  <g id="p4" opacity="0">
+    <g id="tlL">
+      <rect x="-12" y="0" width="24" height="330" fill="#5b4a42"/>
+      <rect x="-60" y="-210" width="120" height="230" rx="30" fill="#3b302b" filter="url(#softS)"/>
+      <circle cx="0" cy="-145" r="38" fill="url(#gRed)"/><circle cx="0" cy="-145" r="60" fill="#ff4b4b" opacity=".25"/>
+      <circle cx="0" cy="-50" r="38" fill="#5c4f49"/>
+      <text x="0" y="-290" text-anchor="middle" font-family="Archivo Black" font-size="44" fill="#3b2a22">FREIO</text>
+      <text x="0" y="-245" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="32" fill="#7a3b2e">Selic alta</text>
+    </g>
+    <g id="tlR">
+      <rect x="-12" y="0" width="24" height="330" fill="#5b4a42"/>
+      <rect x="-60" y="-210" width="120" height="230" rx="30" fill="#3b302b" filter="url(#softS)"/>
+      <circle cx="0" cy="-145" r="38" fill="#5c4f49"/>
+      <circle cx="0" cy="-50" r="38" fill="url(#gGreen)"/><circle cx="0" cy="-50" r="60" fill="#3ee07a" opacity=".25"/>
+      <text x="0" y="-290" text-anchor="middle" font-family="Archivo Black" font-size="44" fill="#3b2a22">ACELERA</text>
+      <text x="0" y="-245" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="32" fill="#7a3b2e">Selic baixa</text>
+    </g>
+  </g>
+  <!-- p5: up arrow + coins -->
+  <g id="p5" opacity="0">
+    <g id="upArrow" filter="url(#soft)">
+      <path d="M-60 0 L-60 -380 L-120 -380 L0 -520 L120 -380 L60 -380 L60 0 Z" fill="url(#gGoldH)" stroke="#b47f0b" stroke-width="6" stroke-linejoin="round"/>
+    </g>
+    <g id="coinsL"></g><g id="coinsR"></g>
+  </g>
+  <!-- p6: down arrow + cart -->
+  <g id="p6" opacity="0">
+    <g id="downArrow" filter="url(#soft)">
+      <path d="M-55 -420 L55 -420 L55 -120 L110 -120 L0 0 L-110 -120 L-55 -120 Z" fill="url(#gRed)" stroke="#8c1016" stroke-width="6" stroke-linejoin="round"/>
+    </g>
+    <g id="cart" filter="url(#soft)">
+      <rect x="-95" y="-215" width="70" height="80" rx="8" fill="#5aa9f0" transform="rotate(-8 -60 -175)"/>
+      <rect x="-20" y="-245" width="80" height="110" rx="8" fill="#f4c430"/>
+      <rect x="55" y="-200" width="60" height="65" rx="8" fill="#7cd992" transform="rotate(10 85 -165)"/>
+      <rect x="-60" y="-290" width="60" height="60" rx="8" fill="#f08bb0" transform="rotate(12 -30 -260)"/>
+      <path d="M-150 -175 L-120 -175 L-90 -10 L110 -10 L135 -140 L-115 -140" fill="none" stroke="#5b4a42" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-112 -100 L126 -100 M-104 -55 L118 -55" stroke="#5b4a42" stroke-width="8"/>
+      <circle cx="-70" cy="25" r="22" fill="#3b302b"/><circle cx="90" cy="25" r="22" fill="#3b302b"/>
+    </g>
+  </g>
+
+  <g id="k2" opacity="0">
+    <g id="cardK2" filter="url(#soft)"><rect x="-200" y="-125" width="400" height="250" rx="28" fill="url(#gRed)" stroke="#8c1016" stroke-width="5"/><rect x="-200" y="-70" width="400" height="46" fill="#3b2a22" opacity=".85"/><rect x="-160" y="10" width="70" height="52" rx="10" fill="url(#gGold)"/><text x="150" y="80" text-anchor="end" dominant-baseline="central" font-family="Archivo Black" font-size="34" fill="#fff">**** 4040</text></g>
+    <g id="parteK2" filter="url(#softS)"><rect x="-260.0" y="-46" width="520.0" height="92" rx="46" fill="url(#gWhiteCard)" stroke="#d9c3a0" stroke-width="3"/><text x="0" y="2" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black" font-size="36" fill="#3b2a22">💳 pagou só uma parte</text></g>
+    <g id="rotK2" filter="url(#softS)"><rect x="-278.1" y="-46" width="556.2" height="92" rx="46" fill="url(#gRed)" stroke="#8c1016" stroke-width="3"/><text x="0" y="2" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black" font-size="34" fill="#fff">🔥 o resto vira rotativo</text></g>
+  </g>
+  <g id="k3" opacity="0">
+    <g id="calcK3" filter="url(#soft)"><rect x="-230.0" y="-190.0" width="460" height="380" rx="32" fill="url(#gWhiteCard)"/><text x="0" y="-110" text-anchor="middle" dominant-baseline="central" font-family="Montserrat" font-weight="800" font-size="34" fill="#7a6a5e">taxa média do rotativo</text><text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black" font-size="58" fill="#3b2a22">15% ao mês</text><text x="0" y="110" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black" font-size="52" fill="#16a34a">≈ 446% ao ano</text></g>
+    <g id="bcK3" filter="url(#softS)"><rect x="-215.5" y="-46" width="431.0" height="92" rx="46" fill="url(#gWhiteCard)" stroke="#d9c3a0" stroke-width="3"/><text x="0" y="2" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black" font-size="38" fill="#3b2a22">📊 Banco Central</text></g>
+    <g id="jurosK3" filter="url(#softS)"><rect x="-249.20000000000002" y="-46" width="498.40000000000003" height="92" rx="46" fill="url(#gRed)" stroke="#8c1016" stroke-width="3"/><text x="0" y="2" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black" font-size="36" fill="#fff">😱 juros sobre juros</text></g>
+  </g>
+  <g id="k4" opacity="0">
+    <g id="b4a"><rect id="b4aR" x="-75.0" y="-200" width="150" height="200" rx="18" fill="url(#gGold)" stroke="#b47f0b" stroke-width="5"/><text id="b4aV" x="0" y="-240" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black" font-size="40" fill="#3b2a22" stroke="#fff" stroke-width="8" paint-order="stroke">R$ 1.000</text><text x="0" y="40" text-anchor="middle" dominant-baseline="central" font-family="Montserrat" font-weight="800" font-size="30" fill="#3b2a22">hoje</text></g>
+    <g id="b4b"><rect id="b4bR" x="-75.0" y="-400" width="150" height="400" rx="18" fill="url(#gRed)" stroke="#8c1016" stroke-width="5"/><text id="b4bV" x="0" y="-440" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black" font-size="40" fill="#3b2a22" stroke="#fff" stroke-width="8" paint-order="stroke">R$ 2.000</text><text x="0" y="40" text-anchor="middle" dominant-baseline="central" font-family="Montserrat" font-weight="800" font-size="30" fill="#3b2a22">5 meses depois</text></g>
+    <g id="leiK4" filter="url(#softS)"><rect x="-271.8" y="-46" width="543.6" height="92" rx="46" fill="url(#gWhiteCard)" stroke="#d9c3a0" stroke-width="3"/><text x="0" y="2" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black" font-size="32" fill="#3b2a22">⚖️ teto: 100% da dívida</text></g>
+  </g>
+  <g id="k5" opacity="0">
+    <g id="calcK5" filter="url(#soft)"><rect x="-230.0" y="-190.0" width="460" height="380" rx="32" fill="url(#gWhiteCard)"/><text x="0" y="-110" text-anchor="middle" dominant-baseline="central" font-family="Montserrat" font-weight="800" font-size="34" fill="#7a6a5e">como sair</text><text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black" font-size="50" fill="#3b2a22">fatura inteira</text><text x="0" y="110" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black" font-size="52" fill="#16a34a">sempre que der</text></g>
+    <g id="trocaK5" filter="url(#softS)"><rect x="-260.0" y="-46" width="520.0" height="92" rx="46" fill="url(#gGreen)" stroke="#16a34a" stroke-width="3"/><text x="0" y="2" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black" font-size="36" fill="#fff">💸 dívida mais barata</text></g>
+    <g id="negK5" filter="url(#softS)"><rect x="-270.8" y="-46" width="541.6" height="92" rx="46" fill="url(#gWhiteCard)" stroke="#d9c3a0" stroke-width="3"/><text x="0" y="2" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black" font-size="36" fill="#3b2a22">🤝 negocia com o banco</text></g>
+  </g>
+
+</g>
+
+<g id="particles"></g>
+<!-- PIG -->
+<g id="pigRoot">
+  <ellipse id="pigShadow" cx="200" cy="550" rx="140" ry="16" fill="#5a2a18" opacity=".18"/>
+  <g id="pigBody">
+    <g id="legs">
+      <rect x="138" y="420" width="54" height="110" rx="24" fill="url(#gSleeve)"/>
+      <rect x="208" y="420" width="54" height="110" rx="24" fill="url(#gSleeve)"/>
+      <ellipse cx="160" cy="532" rx="46" ry="20" fill="url(#gShoe)"/>
+      <ellipse cx="240" cy="532" rx="46" ry="20" fill="url(#gShoe)"/>
+      <ellipse cx="150" cy="524" rx="16" ry="5" fill="#fff" opacity=".35"/>
+      <ellipse cx="230" cy="524" rx="16" ry="5" fill="#fff" opacity=".35"/>
+    </g>
+    <g id="torso">
+      <ellipse cx="200" cy="362" rx="132" ry="120" fill="url(#gSuit)"/>
+      <path d="M150 262 L200 372 L250 262 Q200 250 150 262Z" fill="url(#gShirt)"/>
+      <path d="M190 296 L210 296 L216 312 L200 320 L184 312 Z" fill="#b3141c"/>
+      <path d="M186 314 L214 314 L224 392 L200 414 L176 392 Z" fill="url(#gTie)"/>
+      <path d="M200 330 L214 340" stroke="#ff8a8e" stroke-width="3" opacity=".5"/>
+      <path d="M200 350 L218 362" stroke="#ff8a8e" stroke-width="3" opacity=".5"/>
+      <path d="M140 262 Q120 300 128 330 L158 318 L146 345 L200 420 L170 300 Z" fill="url(#gLapel)"/>
+      <path d="M260 262 Q280 300 272 330 L242 318 L254 345 L200 420 L230 300 Z" fill="url(#gLapel)"/>
+      <path d="M200 420 L200 478" stroke="#2a201c" stroke-width="3" opacity=".6"/>
+      <circle cx="208" cy="436" r="7" fill="#2a201c"/><circle cx="208" cy="462" r="7" fill="#2a201c"/>
+      <path d="M248 322 L292 322 L276 302 Z" fill="#f7efe2"/>
+      <path d="M244 322 L296 322" stroke="#3a2f29" stroke-width="4"/>
+      <g transform="translate(142,334)">
+        <circle r="15" fill="url(#gGold)" stroke="#a87a0c" stroke-width="2"/>
+        <rect x="-8" y="2" width="4" height="6" fill="#8a5d06"/><rect x="-2" y="-2" width="4" height="10" fill="#8a5d06"/><rect x="4" y="-7" width="4" height="15" fill="#8a5d06"/>
+        <path d="M-9 -2 L6 -10" stroke="#8a5d06" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+  <g id="head">
+    <g id="earL">
+      <path d="M104 98 Q 58 34 52 6 Q 98 6 166 50 Q 132 70 104 98 Z" fill="url(#gSkin)"/>
+      <path d="M110 84 Q 80 44 74 24 Q 104 26 148 54 Q 126 66 110 84 Z" fill="url(#gEarIn)"/>
+    </g>
+    <g id="earR">
+      <path d="M296 98 Q 342 34 348 6 Q 302 6 234 50 Q 268 70 296 98 Z" fill="url(#gSkin)"/>
+      <path d="M290 84 Q 320 44 326 24 Q 296 26 252 54 Q 274 66 290 84 Z" fill="url(#gEarIn)"/>
+    </g>
+    <ellipse cx="200" cy="168" rx="138" ry="126" fill="url(#gSkin)"/>
+    <ellipse cx="160" cy="92" rx="50" ry="22" fill="#fff" opacity=".22" transform="rotate(-18 160 92)"/>
+    <ellipse cx="112" cy="222" rx="30" ry="20" fill="#ff7b7b" opacity=".28"/>
+    <ellipse cx="288" cy="222" rx="30" ry="20" fill="#ff7b7b" opacity=".28"/>
+    <!-- eyes -->
+    <g id="eyeL"><g id="eyeLin">
+      <ellipse cx="152" cy="146" rx="29" ry="33" fill="#fff"/>
+      <circle class="iris" cx="155" cy="150" r="20" fill="#5a3218"/>
+      <circle class="pupil" cx="155" cy="150" r="11" fill="#120805"/>
+      <circle cx="148" cy="141" r="6.5" fill="#fff"/><circle cx="162" cy="158" r="3" fill="#fff" opacity=".8"/>
+    </g></g>
+    <g id="eyeR"><g id="eyeRin">
+      <ellipse cx="248" cy="146" rx="29" ry="33" fill="#fff"/>
+      <circle class="iris" cx="245" cy="150" r="20" fill="#5a3218"/>
+      <circle class="pupil" cx="245" cy="150" r="11" fill="#120805"/>
+      <circle cx="238" cy="141" r="6.5" fill="#fff"/><circle cx="252" cy="158" r="3" fill="#fff" opacity=".8"/>
+    </g></g>
+    <path id="winkR" d="M222 150 Q 248 166 274 150" stroke="#4a2a18" stroke-width="7" fill="none" stroke-linecap="round" opacity="0"/>
+    <!-- glasses -->
+    <g id="glasses">
+      <rect x="110" y="106" width="86" height="80" rx="24" fill="#fff" fill-opacity=".1" stroke="#4a2a18" stroke-width="10"/>
+      <rect x="204" y="106" width="86" height="80" rx="24" fill="#fff" fill-opacity=".1" stroke="#4a2a18" stroke-width="10"/>
+      <path d="M194 142 Q 200 134 206 142" stroke="#4a2a18" stroke-width="9" fill="none"/>
+      <path d="M110 132 L 70 124 M290 132 L 330 124" stroke="#4a2a18" stroke-width="8" stroke-linecap="round"/>
+      <path d="M124 120 L 140 112" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+      <path d="M218 120 L 234 112" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+    </g>
+    <path id="browL" d="M122 92 Q 152 74 184 88" stroke="#4a2a18" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <path id="browR" d="M216 88 Q 248 74 278 92" stroke="#4a2a18" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <!-- snout -->
+    <ellipse cx="200" cy="214" rx="52" ry="33" fill="url(#gSnout)"/>
+    <ellipse cx="190" cy="202" rx="20" ry="7" fill="#fff" opacity=".25"/>
+    <ellipse cx="183" cy="216" rx="7.5" ry="13" fill="#8c3f3a"/>
+    <ellipse cx="217" cy="216" rx="7.5" ry="13" fill="#8c3f3a"/>
+    <!-- mouth -->
+    <g id="mouthOpen">
+      <path id="mouthPath" d="" fill="#6b1f24"/>
+      <g clip-path="url(#mouthClip)">
+        <ellipse id="tongue" cx="200" cy="280" rx="24" ry="12" fill="#f07f86"/>
+        <path d="M168 248 Q200 258 232 248 L230 258 Q200 266 170 258Z" fill="#fff"/>
+      </g>
+    </g>
+    <path id="mouthClosed" d="M170 254 Q200 276 230 254" stroke="#6b1f24" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- arms (in front) -->
+  <g id="armL">
+    <g class="upper">
+      <rect x="-24" y="-14" width="48" height="90" rx="24" fill="url(#gSleeve)"/>
+      <g class="fore">
+        <rect x="-22" y="-14" width="44" height="78" rx="22" fill="url(#gSleeve)"/>
+        <rect x="-20" y="52" width="40" height="16" rx="7" fill="url(#gShirt)"/>
+        <rect x="-21" y="64" width="42" height="9" rx="4" fill="url(#gGoldH)"/>
+        <circle cx="-12" cy="44" r="3.5" fill="url(#gGold)"/><circle cx="-12" cy="34" r="3.5" fill="url(#gGold)"/>
+        <g class="hand">
+          <circle cx="0" cy="88" r="25" fill="url(#gSkinLimb)"/>
+          <rect class="finger" x="-7" y="96" width="14" height="38" rx="7" fill="url(#gSkinLimb)"/>
+          <g class="thumbG"><rect x="-8" y="-46" width="16" height="40" rx="8" fill="url(#gSkinLimb)"/></g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="armR">
+    <g class="upper">
+      <rect x="-24" y="-14" width="48" height="90" rx="24" fill="url(#gSleeve)"/>
+      <g class="fore">
+        <rect x="-22" y="-14" width="44" height="78" rx="22" fill="url(#gSleeve)"/>
+        <rect x="-20" y="52" width="40" height="16" rx="7" fill="url(#gShirt)"/>
+        <circle cx="12" cy="44" r="3.5" fill="url(#gGold)"/><circle cx="12" cy="34" r="3.5" fill="url(#gGold)"/>
+        <g class="hand">
+          <circle cx="0" cy="88" r="25" fill="url(#gSkinLimb)"/>
+          <rect class="finger" x="-7" y="96" width="14" height="38" rx="7" fill="url(#gSkinLimb)"/>
+          <g class="thumbG"><rect x="-8" y="-46" width="16" height="40" rx="8" fill="url(#gSkinLimb)"/></g>
+        </g>
+      </g>
+    </g>
+  </g>
+</g>
+
+<!-- PROPS IN FRONT -->
+<g id="propsFront">
+  <g id="p4f" opacity="0">
+    <g id="car" filter="url(#soft)">
+      <ellipse cx="0" cy="210" rx="330" ry="26" fill="#3b2a22" opacity=".3"/>
+      <rect x="-300" y="150" width="90" height="70" rx="26" fill="#2a201c"/>
+      <rect x="210" y="150" width="90" height="70" rx="26" fill="#2a201c"/>
+      <path d="M-300 30 Q-300 -40 -220 -50 L220 -50 Q300 -40 300 30 L300 150 Q300 190 260 190 L-260 190 Q-300 190 -300 150 Z" fill="url(#gCar)"/>
+      <path d="M-270 -40 L270 -40" stroke="#ffb1b3" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+      <circle cx="-200" cy="50" r="46" fill="#fff6d6" stroke="#9c1219" stroke-width="8"/><circle cx="-210" cy="40" r="14" fill="#fff"/>
+      <circle cx="200" cy="50" r="46" fill="#fff6d6" stroke="#9c1219" stroke-width="8"/><circle cx="190" cy="40" r="14" fill="#fff"/>
+      <rect x="-110" y="60" width="220" height="70" rx="26" fill="#5b1013"/>
+      <path d="M-90 80 L90 80 M-90 100 L90 100 M-90 120 L90 120" stroke="#9c4a4e" stroke-width="5"/>
+      <rect x="-90" y="140" width="180" height="34" rx="8" fill="#fff8e6"/>
+      <text x="0" y="158" text-anchor="middle" dominant-baseline="central" font-family="Archivo Black" font-size="26" fill="#3b2a22">SELIC</text>
+    </g>
+    <g id="wheel">
+      <circle r="80" fill="none" stroke="#2a201c" stroke-width="20"/>
+      <path d="M-78 0 L78 0 M0 0 L0 78" stroke="#2a201c" stroke-width="14"/>
+      <circle r="18" fill="url(#gGold)"/>
+    </g>
+  </g>
+</g>
+
+</svg>
+
+<div id="bar"></div>
+<div id="brand">PORQUINHO CAPITALISTA</div>
+<div id="headWrap"><div id="headline"></div><div id="sub"></div><div id="big"></div></div>
+<div id="capWrap"><div id="caption"></div></div>
+</div>
+
+<script>
+const FPS = 30, W = 1080;
+const $ = id => document.getElementById(id);
+const clamp = (v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp = (a,b,t)=>a+(b-a)*t;
+const easeInOut = t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const easeOutBack = t=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);};
+const easeOut = t=>1-Math.pow(1-t,3);
+
+// ---------- poses: [shoulder, elbow] in degrees (0 = straight down; + = toward viewer's left)
+const POSES = {
+  rest:   {L:[14,4],  R:[-14,-4], hL:'fist', hR:'fist', brow:0,  tilt:0},
+  point:  {L:[135,36],R:[-14,-4], hL:'open', hR:'fist', brow:1,  tilt:-3}, // open hand: a lone raised finger can read as an obscene gesture
+  open:   {L:[72,38], R:[-72,-38],hL:'open', hR:'open', brow:.4, tilt:0},
+  present:{L:[14,4],  R:[-98,-14],hL:'fist', hR:'open', brow:.3, tilt:4},
+  drive:  {L:[-8,-74],R:[8,74],   hL:'fist', hR:'fist', brow:.6, tilt:0},
+  high:   {L:[135,40], R:[-14,-4], hL:'open', hR:'fist', brow:.9, tilt:-4},
+  low:    {L:[34,8],  R:[-126,-40],hL:'open', hR:'open', brow:-.4,tilt:3},
+  thumb:  {L:[40,112],R:[-140,-98],hL:'thumb',hR:'fist', brow:.5, tilt:-3},
+};
+
+// ---------- scenes
+const SCENES = [
+  {bg:'b1', head:'JUROS DO CARTÃO', sub:'', big:'', pose:'point', prop:null, pig:{x:540,y:1380,s:1.5},
+   chunks:[['Por que a dívida do cartão <b>cresce tão rápido</b>?',3.31],['Por causa do <b>rotativo</b>,',1.89],['um dos juros mais caros do Brasil. 🐷',2.88]]},
+  {bg:'b2', head:'O ROTATIVO', sub:'', big:'', pose:'present', prop:'k2', pig:{x:300,y:1390,s:1.25},
+   chunks:[['Se você paga só uma parte da fatura,',2.0],['o resto vira <b>rotativo</b>',2.67],['e começa a cobrar <b>juros</b>.',1.95]]},
+  {bg:'b6', head:'A TAXA', sub:'Banco Central, out/2026', big:'', pose:'low', prop:'k3', pig:{x:780,y:1390,s:1.2},
+   chunks:[['Em outubro de 2026, a taxa média foi de <b>15% ao mês</b>.',5.08],['Isso dá mais de <b>440% ao ano</b>!',3.74],['É juros sobre juros contra você. 😱',2.28]]},
+  {bg:'b5', head:'NA PRÁTICA', sub:'', big:'', pose:'present', prop:'k4', pig:{x:300,y:1390,s:1.25},
+   chunks:[['Uma dívida de <b>R$ 1.000</b>',1.92],['vira uns <b>R$ 2.000</b> em 5 meses.',2.68],['A lei limita os juros ao valor da dívida, mas você já deve o <b>dobro</b>.',4.52]]},
+  {bg:'b3', head:'COMO SAIR', sub:'', big:'', pose:'point', prop:'k5', pig:{x:780,y:1390,s:1.2},
+   chunks:[['Paga a fatura <b>inteira</b> sempre que der.',2.83],['Se não der, troca por um empréstimo <b>mais barato</b>',2.89],['e negocia com o banco.',1.77]]},
+  {bg:'b1', head:'REGRA DE OURO', sub:'pague a fatura', big:'INTEIRA', pose:'open', prop:'p7', pig:{x:540,y:1400,s:1.22},
+   chunks:[['Cartão é ótimo pra organizar,',2.1],['mas o rotativo é uma <b>armadilha</b>.',2.41],['Me segue pra mais dicas! 🐷',3.06]]},
+];
+let acc=0;
+for(const s of SCENES){ s.start=acc; s.dur=s.chunks.reduce((a,c)=>a+c[1],0); s.end=acc+s.dur; acc=s.end; }
+const TOTAL = acc;
+window.TOTAL_FRAMES = Math.round(TOTAL*FPS);
+
+// ---------- build dynamic props
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e;}
+const ICONS=['🏠','🚗','💳','🐖'];
+const orbit=$('orbit'); const orbitItems=ICONS.map(ic=>{const g=el('g',{},orbit);el('circle',{r:58,fill:'#fff',filter:'url(#softS)'},g);const t=el('text',{'text-anchor':'middle','dominant-baseline':'central','font-size':60,'font-family':'Noto Color Emoji'},g);t.textContent=ic;return g;});
+// calendar grid
+const calDots=$('calDots'); const circled=[1,6,11,14,19,22,25,27];
+for(let i=0;i<28;i++){const c=i%7,r=Math.floor(i/7);const x=-114+c*38,y=-26+r*40;
+  if(circled.includes(i)){el('circle',{cx:x,cy:y,r:16,fill:'none',stroke:'#e2333a','stroke-width':5},calDots);}
+  el('circle',{cx:x,cy:y,r:6,fill:'#c9b29a'},calDots);}
+// coin stacks
+function stack(parent,x,n){const g=el('g',{transform:`translate(${x},0)`},parent);for(let i=0;i<n;i++){const y=-i*20;el('rect',{x:-52,y:y-14,width:104,height:20,fill:'#c18a0e'},g);el('ellipse',{cx:0,cy:y+6,rx:52,ry:13,fill:'#a87a0c'},g);el('ellipse',{cx:0,cy:y-14,rx:52,ry:13,fill:'url(#gGold)',stroke:'#b47f0b','stroke-width':2},g);}return g;}
+const coinsL=$('coinsL'), coinsR=$('coinsR');
+const stacksL=[stack(coinsL,-70,6),stack(coinsL,60,9)], stacksR=[stack(coinsR,-60,7),stack(coinsR,60,4)];
+// particles
+const particles=$('particles'); const parts=[];
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+for(let i=0;i<26;i++){const g=el('g',{},particles);const kind=i<12?'coin':'conf';
+  if(kind==='coin'){el('ellipse',{rx:26,ry:26,fill:'url(#gGold)',stroke:'#b47f0b','stroke-width':3},g);el('text',{'text-anchor':'middle','dominant-baseline':'central','font-family':'Archivo Black','font-size':26,fill:'#8a5d06'},g).textContent='$';}
+  else{el('rect',{x:-10,y:-5,width:20,height:10,rx:3,fill:['#e2333a','#f4c430','#5aa9f0','#7cd992','#f08bb0'][i%5]},g);}
+  parts.push({g,kind,x:rnd()*W,y:rnd()*1920,sp:40+rnd()*80,ph:rnd()*6.28,rot:rnd()*360,vr:(rnd()-.5)*200});}
+
+// ---------- pig rigging
+const SHOULDER={L:[100,292],R:[300,292]};
+function setArm(id,ang,elb,hand,total){
+  const g=$(id); g.setAttribute('transform',`translate(${SHOULDER[id==='armL'?'L':'R'][0]},${SHOULDER[id==='armL'?'L':'R'][1]})`);
+  const up=g.querySelector('.upper'); up.setAttribute('transform',`rotate(${ang})`);
+  const fo=g.querySelector('.fore'); fo.setAttribute('transform',`translate(0,68) rotate(${elb})`);
+  const finger=g.querySelector('.finger'); finger.setAttribute('opacity',hand==='point'?1:0);
+  const th=g.querySelector('.thumbG'); th.setAttribute('opacity',hand==='thumb'?1:0);
+  th.setAttribute('transform',`translate(0,88) rotate(${-(ang+elb)})`);
+  const hc=g.querySelector('.hand circle'); hc.setAttribute('r',hand==='open'?28:25);
+}
+function mouth(o,wf=1){
+  if(o<0.06){$('mouthOpen').setAttribute('opacity',0);$('mouthClosed').setAttribute('opacity',1);return;}
+  $('mouthOpen').setAttribute('opacity',1);$('mouthClosed').setAttribute('opacity',0);
+  const by=258+30*o, w=(30+8*o)*wf;
+  const d=`M${200-w} 251 Q200 257 ${200+w} 251 C ${200+w-3} ${by+12}, ${200-w+3} ${by+12}, ${200-w} 251 Z`;
+  $('mouthPath').setAttribute('d',d); $('mouthClipPath').setAttribute('d',d);
+  $('tongue').setAttribute('cy',254+24*o); $('tongue').setAttribute('ry',6+6*o); $('tongue').setAttribute('rx',14+10*o*wf);
+}
+// ---------- lip sync from the caption text (Portuguese syllables)
+const VOW='aeiouáéíóúâêôãõàü';
+const SHAPE={a:{o:.78,w:1.05},e:{o:.5,w:1.12},i:{o:.34,w:1.18},o:{o:.6,w:.78},u:{o:.4,w:.66}};
+const base=c=>({'á':'a','â':'a','ã':'a','à':'a','é':'e','ê':'e','í':'i','ó':'o','ô':'o','õ':'o','ú':'u','ü':'u'}[c]||c);
+function wordSyllables(w){
+  w=w.toLowerCase();
+  if(/\d/.test(w)){ // numbers: rough spoken length
+    const n=(w.match(/\d/g)||[]).length; const out=[]; const vs='eaoiea';
+    for(let i=0;i<n*2+(w.includes('%')?3:0);i++) out.push({v:vs[i%vs.length],lab:false});
+    return out;
+  }
+  const parts=w.match(new RegExp(`[^${VOW}]*[${VOW}]+`,'g'))||[];
+  return parts.map(p=>{const nuc=p.match(new RegExp(`[${VOW}]+`))[0];return {v:base(nuc[0]),lab:/[pbm]$/.test(p.replace(new RegExp(`[${VOW}]+$`),''))};});
+}
+function buildLipsync(text,dur){
+  const clean=text.replace(/<[^>]+>/g,'').replace(/[\u{1F300}-\u{1FAFF}☀-➿️]/gu,'').trim();
+  const words=clean.split(/\s+/).filter(x=>x && /[\p{L}\d]/u.test(x));
+  const units=[]; // {type:'syl'|'gap'|'pause', len, ...}
+  words.forEach((w,i)=>{
+    wordSyllables(w).forEach((sy,j)=>{ if(j>0) units.push({type:'in',len:.12,lab:sy.lab}); units.push({type:'syl',len:1,...sy}); });
+    if(i<words.length-1){
+      if(/[,;:]$/.test(w)) units.push({type:'pause',len:1.6});
+      else if(/[.!?…—]$/.test(w)) units.push({type:'pause',len:2.4});
+      else units.push({type:'gap',len:.3,lab:false});
+    }
+  });
+  const lead=.12, tail=.28, total=units.reduce((a,u)=>a+u.len,0);
+  const k=(dur-lead-tail)/total; let t=lead; const kf=[{t:0,o:0,w:1}];
+  let h=0; const rnd=()=>{h=(h*9301+49297)%233280;return h/233280;};
+  units.forEach((u,idx)=>{
+    const d=u.len*k;
+    if(u.type==='syl'){ const sh=SHAPE[u.v]||SHAPE.a; kf.push({t:t+d*.5,o:sh.o*(.82+.22*rnd()),w:sh.w}); }
+    else if(u.type==='in'){ const nxt=units[idx+1]; kf.push({t:t+d*.5,o:nxt&&nxt.lab?0:.2,w:1}); }
+    else if(u.type==='gap'){ const nxt=units[idx+1]; kf.push({t:t+d*.5,o:nxt&&nxt.lab?0:.12,w:1}); }
+    else { kf.push({t:t+Math.min(.12,d*.3),o:0,w:1}); kf.push({t:t+d-Math.min(.1,d*.3),o:0,w:1}); }
+    t+=d;
+  });
+  kf.push({t:t+.1,o:0,w:1}); kf.push({t:dur,o:0,w:1});
+  return kf;
+}
+SCENES.forEach(s=>{ s.lips=s.chunks.map(c=>buildLipsync(c[0],c[1])); });
+function lipAt(s,lt){
+  let c0=0; for(let i=0;i<s.chunks.length;i++){ const d=s.chunks[i][1];
+    if(lt<c0+d){ const kf=s.lips[i], x=lt-c0; let j=0; while(j<kf.length-2 && kf[j+1].t<x) j++;
+      const a=kf[j], b=kf[j+1]; const u=clamp((x-a.t)/Math.max(1e-3,b.t-a.t)); const e=u*u*(3-2*u);
+      return {o:lerp(a.o,b.o,e), w:lerp(a.w,b.w,e)}; }
+    c0+=d; }
+  return {o:0,w:1};
+}
+function poseAt(t){
+  // find scene and blend from previous pose over 0.45s
+  let i=SCENES.findIndex(s=>t<s.end); if(i<0)i=SCENES.length-1;
+  const s=SCENES[i], prev=SCENES[Math.max(0,i-1)];
+  const k=i===0?1:easeInOut(clamp((t-s.start)/0.45));
+  const A=POSES[prev.pose],B=POSES[s.pose];
+  const mix=(a,b)=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
+  return {L:mix(A.L,B.L),R:mix(A.R,B.R),hL:k>.5?B.hL:A.hL,hR:k>.5?B.hR:A.hR,brow:lerp(A.brow,B.brow,k),tilt:lerp(A.tilt,B.tilt,k),scene:s,idx:i};
+}
+
+
+function chunkStart(s,k){ const n=s.chunks.length; let a=0; for(let i=0;i<Math.min(k,n-1);i++) a+=s.chunks[i][1]; return k<n ? a : a+0.7*(k-n+1); } // scenes cut down to fewer lines (short versions): later items pop in one after another
+function tr(id,x,y,sc=1,rot=0){ $(id).setAttribute('transform',`translate(${x},${y}) rotate(${rot}) scale(${sc})`); }
+function drawExtra(s,lt,t,pin,fadeOut){
+  ['k2','k3','k4','k5'].forEach(id=>$(id).setAttribute('opacity',0));
+  if(!s.prop || !['k2','k3','k4','k5'].includes(s.prop)) return;
+  $(s.prop).setAttribute('opacity',fadeOut);
+  const c1=chunkStart(s,1), c2=chunkStart(s,2);
+
+  function growbar(id,x,base,k,h){ const hh=Math.max(h*k,1);
+    $(id).setAttribute('transform',`translate(${x},${base})`); $(id).setAttribute('opacity',k>0.02?1:0);
+    $(id+'R').setAttribute('y',-hh); $(id+'R').setAttribute('height',hh); $(id+'V').setAttribute('y',-hh-40); }
+  if(s.prop==='k2'){
+    tr('cardK2',800,1000+Math.sin(t*2)*8,1.0*pin(0.2));
+    tr('parteK2',800,720,pin(c1));
+    tr('rotK2',800,1320,pin(c2));
+  }
+  if(s.prop==='k3'){
+    tr('calcK3',285,1000+Math.sin(t*2)*8,1.0*pin(0.2));
+    tr('bcK3',285,720,pin(c1));
+    tr('jurosK3',285,1320,pin(c2));
+  }
+  if(s.prop==='k5'){
+    tr('calcK5',285,1000+Math.sin(t*2)*8,1.0*pin(0.2));
+    tr('trocaK5',285,720,pin(c1));
+    tr('negK5',285,1320,pin(c2));
+  }
+
+  if(s.prop==='k4'){
+    growbar('b4a',730,1300,easeOut(clamp((lt-0.3)/0.8)),200);
+    growbar('b4b',930,1300,easeOut(clamp((lt-c1)/1.4)),400);
+    tr('leiK4',780,600,pin(c2));
+  }
+
+}
+
+let lastCap='',lastHead='';
+function setFrame(f){
+  const t=f/FPS;
+  const P=poseAt(t); const s=P.scene; const lt=t-s.start;
+  // backgrounds
+  ['b1','b2','b3','b4','b5','b6'].forEach(b=>{
+    let o=0;
+    if(b===s.bg) o=1;
+    const prev=SCENES[P.idx-1];
+    if(prev && lt<0.4){ const k=lt/0.4; if(b===s.bg)o=k; else if(b===prev.bg)o=1; if(prev.bg===s.bg&&b===s.bg)o=1;}
+    $(b).setAttribute('opacity',o);
+  });
+  // pig placement (blend between scenes)
+  const prevS=SCENES[Math.max(0,P.idx-1)]; const kp=P.idx===0?1:easeInOut(clamp(lt/0.5));
+  const px=lerp(prevS.pig.x,s.pig.x,kp), py=lerp(prevS.pig.y,s.pig.y,kp), ps=lerp(prevS.pig.s,s.pig.s,kp);
+  const hop = P.idx>0 && lt<0.5 ? Math.sin(Math.PI*lt/0.5)*60 : 0;
+  const breathe=Math.sin(t*2*Math.PI*0.7);
+  const squash = 1+0.012*breathe;
+  $('pigRoot').setAttribute('transform',`translate(${px-200*ps},${py-550*ps-hop}) scale(${ps})`);
+  $('pigBody').setAttribute('transform',`translate(200,550) scale(${2-squash},${squash}) translate(-200,-550)`);
+  $('pigShadow').setAttribute('rx',140-hop*0.6);
+  $('legs').setAttribute('opacity',s.pose==='drive'&&kp>.5?0:1);
+  // head
+  const talk = lt>0.15 && lt < s.dur-0.15;
+  const nod = talk? Math.sin(t*2*Math.PI*1.3)*2.2 : 0;
+  $('head').setAttribute('transform',`translate(0,${-2*breathe}) rotate(${P.tilt+nod} 200 290)`);
+  $('earL').setAttribute('transform',`rotate(${Math.sin(t*3.1)*4 - hop*0.12} 130 70)`);
+  $('earR').setAttribute('transform',`rotate(${-Math.sin(t*3.1+1)*4 + hop*0.12} 270 70)`);
+  // brows
+  const br=P.brow*10 + (talk?Math.max(0,Math.sin(t*5))*3:0);
+  $('browL').setAttribute('transform',`translate(0,${-br})`);
+  $('browR').setAttribute('transform',`translate(0,${-br - (s.pose==='high'?8:0)})`);
+  // eyes blink + look
+  const bt=t%3.7; const blink = bt<0.14? Math.abs(Math.cos(bt/0.14*Math.PI)) : 1;
+  const wink = s.pose==='thumb' && lt>3.4 && lt<4.4;
+  const lookX = s.pose==='present'? 5 : s.pose==='high'? -4 : 0;
+  document.querySelectorAll('.iris,.pupil').forEach(c=>c.setAttribute('transform',`translate(${lookX},0)`));
+  $('eyeLin').setAttribute('transform',`translate(0,146) scale(1,${Math.max(.08,blink)}) translate(0,-146)`);
+  $('eyeRin').setAttribute('transform',`translate(0,146) scale(1,${wink?0.02:Math.max(.08,blink)}) translate(0,-146)`);
+  $('winkR').setAttribute('opacity',wink?1:0);
+  // mouth: lip sync built from the caption syllables
+  const lip=lipAt(s,lt); mouth(lip.o, lip.w);
+  // arms
+  setArm('armL',P.L[0]+Math.sin(t*2.2)*2,P.L[1],P.hL);
+  setArm('armR',P.R[0]-Math.sin(t*2.2+1)*2,P.R[1],P.hR);
+
+  // props
+  const pin=(start,dur=0.55)=>easeOutBack(clamp((lt-start)/dur));
+  const fadeOut=P.idx===SCENES.length-1?1:clamp((s.end-t)/0.3);
+  const show=(id,on)=>$(id).setAttribute('opacity',on?fadeOut:0);
+  ['p2','p3','p4','p4f','p5','p6'].forEach(id=>$(id).setAttribute('opacity',0));
+  if(s.prop==='p2'){ show('p2',1); const k=pin(0.25);
+    $('p2').setAttribute('transform',`translate(790,${780+Math.sin(t*2)*12}) scale(${k})`);
+    orbitItems.forEach((g,i)=>{const a=t*0.9+i*Math.PI/2; const k2=pin(0.6+i*0.15,0.5);
+      g.setAttribute('transform',`translate(${Math.cos(a)*210},${Math.sin(a)*120+30}) scale(${k2})`);});
+  }
+  if(s.prop==='p3'){ show('p3',1);
+    $('bank').setAttribute('transform',`translate(800,1230) scale(${pin(0.2)})`);
+    $('cal').setAttribute('transform',`translate(800,${800+Math.sin(t*2)*10}) rotate(${Math.sin(t*1.5)*3}) scale(${pin(5.0)})`);
+  }
+  if(s.prop==='p4'){ show('p4',1); show('p4f',1);
+    $('tlL').setAttribute('transform',`translate(165,${1000}) scale(${pin(5.3)})`);
+    $('tlR').setAttribute('transform',`translate(915,${1000}) scale(${pin(6.6)})`);
+    const vib=Math.sin(t*40)*1.5;
+    $('car').setAttribute('transform',`translate(540,${1250+vib}) scale(${pin(0.1)})`);
+    $('wheel').setAttribute('transform',`translate(540,${1088+vib}) rotate(${Math.sin(t*1.6)*12}) scale(${pin(0.2)})`);
+  }
+  if(s.prop==='p5'){ show('p5',1);
+    const g=easeOut(clamp((lt-0.3)/1.2));
+    $('upArrow').setAttribute('transform',`translate(200,1380) scale(1,${g})`);
+    stacksL.forEach((st,i)=>st.setAttribute('opacity',1));
+    $('coinsL').setAttribute('transform',`translate(240,1400) scale(${pin(6.6)})`);
+    $('coinsR').setAttribute('transform',`translate(930,1400) scale(${pin(7.0)})`);
+  }
+  if(s.prop==='p6'){ show('p6',1);
+    const g=easeOut(clamp((lt-0.3)/1.0));
+    $('downArrow').setAttribute('transform',`translate(170,${900+g*480}) scale(${pin(0.3)})`);
+    $('cart').setAttribute('transform',`translate(${870 - (1-easeOut(clamp((lt-2.6)/0.8)))*400},1400) scale(${clamp((lt-2.6)/0.3)})`);
+  }
+  drawExtra(s,lt,t,pin,fadeOut);
+  // particles
+  const partOn = s.prop===null || s.prop==='p7' || s.prop==='p5';
+  const partOp = s.prop==='p7'?1: s.prop==='p5'? (lt>6.6?0.8:0) : 0.9;
+  parts.forEach((p,i)=>{
+    const y=((p.y + t*p.sp)%2100)-120; const x=p.x+Math.sin(t*1.3+p.ph)*30;
+    const isConf=p.kind==='conf'; const vis = partOn && (!isConf || s.prop==='p7');
+    const sc = p.kind==='coin'? (0.8+0.3*Math.sin(t*3+p.ph)) : 1;
+    p.g.setAttribute('transform',`translate(${x},${y}) rotate(${p.rot+t*p.vr}) scale(${p.kind==='coin'?Math.cos(t*3+p.ph)*sc:1},${sc})`);
+    p.g.setAttribute('opacity', vis? partOp*fadeOut*clamp(lt/0.4):0);
+  });
+
+  // text overlays
+  const hk=easeOutBack(clamp((lt-0.05)/0.45));
+  if(lastHead!==s.head){ $('headline').innerHTML=s.head; $('sub').innerHTML=s.sub; $('big').innerHTML=s.big; lastHead=s.head; }
+  $('headline').style.transform=`scale(${hk})`; $('headline').style.opacity=fadeOut;
+  const sk=easeOutBack(clamp((lt-0.35)/0.45));
+  $('sub').style.transform=`scale(${sk})`; $('sub').style.opacity=fadeOut; $('sub').style.display=s.sub?'block':'none';
+  const bk=easeOutBack(clamp((lt-0.5)/0.6));
+  $('big').style.transform=`scale(${bk}) rotate(${Math.sin(t*2)*1.5}deg)`; $('big').style.display=s.big?'block':'none';
+  // caption
+  let c0=0,cur=s.chunks[0],cs=0; for(const c of s.chunks){ if(lt>=c0){cur=c;cs=c0;} c0+=c[1]; }
+  if(cur[0]!==lastCap){ $('caption').innerHTML=cur[0]; lastCap=cur[0]; }
+  const ck=easeOutBack(clamp((lt-cs)/0.3));
+  $('caption').style.transform=`scale(${0.85+0.15*ck})`; $('caption').style.opacity=clamp((lt-cs)/0.15)*fadeOut;
+  $('bar').style.width=(t/TOTAL*100)+'%';
+}
+window.setFrame=setFrame;
+setFrame(0);
+</script>
+</body>
+</html>

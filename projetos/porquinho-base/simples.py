@@ -12,13 +12,13 @@ def std_draw(prop, main, top=None, bottom=None, x=800, wobble=True, main_scale=1
     return js + "  }\n"
 
 
-def bar(id_, label, value, h, fill, stroke, w=150):
+def bar(id_, label, value, h, fill, stroke, w=150, lfs=30):
     """A bar standing on y=0 that grows upward to height h; animate it with growbar(id, x, base, k, h) in DRAW."""
     from molde import FT, FM
     return (f'<g id="{id_}"><rect id="{id_}R" x="{-w/2}" y="{-h}" width="{w}" height="{h}" rx="18" fill="{fill}" stroke="{stroke}" stroke-width="5"/>'
             f'<text id="{id_}V" x="0" y="{-h-40}" text-anchor="middle" dominant-baseline="central" {FT} font-size="40" fill="#3b2a22" '
             f'stroke="#fff" stroke-width="8" paint-order="stroke">{value}</text>'
-            f'<text x="0" y="40" text-anchor="middle" dominant-baseline="central" {FM} font-size="30" fill="#3b2a22">{label}</text></g>')
+            f'<text x="0" y="40" text-anchor="middle" dominant-baseline="central" {FM} font-size="{lfs}" fill="#3b2a22">{label}</text></g>')
 
 
 GROWBAR_JS = r"""
