@@ -397,17 +397,17 @@ const POSES = {
 // ---------- scenes
 const SCENES = [
   {bg:'b1', head:'COMO COMPRAR?', sub:'', big:'', pose:'point', prop:null, pig:{x:540,y:1380,s:1.5},
-   chunks:[['Carro: <b>à vista</b>, <b>financiado</b> ou <b>consórcio</b>?',2.6],['Cada um tem um custo escondido.',1.8],['Bora comparar um carro de <b>R$ 50 mil</b>. 🐷',2.4]]},
+   chunks:[['Carro: <b>à vista</b>, <b>financiado</b> ou <b>consórcio</b>?',3.54],['Cada um tem um custo escondido.',2.45],['Bora comparar um carro de <b>R$ 50 mil</b>. 🐷',3.26]]},
   {bg:'b6', head:'FINANCIAMENTO', sub:'taxa média BC, out/2026', big:'', pose:'low', prop:'c2', pig:{x:780,y:1390,s:1.2},
-   chunks:[['No financiamento, a taxa média é de <b>2% ao mês</b>.',2.6],['Em 48 parcelas de uns <b>R$ 1.620</b>,',2.2],['você paga quase <b>R$ 78 mil</b> no total. 😱',2.4]]},
+   chunks:[['No financiamento, a taxa média é de <b>2% ao mês</b>.',4.09],['Em 48 parcelas de uns <b>R$ 1.620</b>,',4.48],['você paga quase <b>R$ 78 mil</b> no total. 😱',3.25]]},
   {bg:'b2', head:'CONSÓRCIO', sub:'exemplo', big:'', pose:'present', prop:'c3', pig:{x:300,y:1390,s:1.25},
-   chunks:[['No consórcio <b>não tem juros</b>, mas tem <b>taxa de administração</b>.',3],['Com 15% de taxa, você paga uns <b>R$ 57.500</b>.',2.4],['O porém: você só pega o carro quando for <b>sorteado</b> ou der um lance.',3.2]]},
+   chunks:[['No consórcio <b>não tem juros</b>, mas tem <b>taxa de administração</b>.',3.92],['Com 15% de taxa, você paga uns <b>R$ 57.500</b>.',4.89],['O porém: você só pega o carro quando for <b>sorteado</b> ou der um lance.',4.11]]},
   {bg:'b3', head:'À VISTA', sub:'', big:'', pose:'point', prop:'c4', pig:{x:780,y:1390,s:1.2},
-   chunks:[['À vista, você paga <b>R$ 50 mil</b> e ainda pode pedir <b>desconto</b>.',3],['Mas precisa ter o dinheiro guardado,',1.8],['sem usar a sua <b>reserva de emergência</b>.',2.2]]},
+   chunks:[['À vista, você paga <b>R$ 50 mil</b> e ainda pode pedir <b>desconto</b>.',4.3],['Mas precisa ter o dinheiro guardado,',2.29],['sem usar a sua <b>reserva de emergência</b>.',2.34]]},
   {bg:'b5', head:'RESUMINDO', sub:'em reais', big:'', pose:'present', prop:'c5', pig:{x:260,y:1390,s:1.12},
-   chunks:[['À vista é o <b>mais barato</b>,',1.8],['consórcio é bom pra quem <b>pode esperar</b>,',2.2],['e o financiamento é o mais caro, mas te dá o carro <b>na hora</b>.',3.2]]},
+   chunks:[['À vista é o <b>mais barato</b>,',2.47],['consórcio é bom pra quem <b>pode esperar</b>,',2.21],['e o financiamento é o mais caro, mas te dá o carro <b>na hora</b>.',3.48]]},
   {bg:'b1', head:'E VOCÊ?', sub:'qual escolheria?', big:'COMENTA', pose:'open', prop:'p7', pig:{x:540,y:1400,s:1.22},
-   chunks:[['Antes de assinar, confere o custo total, o famoso <b>CET</b>.',2.8],['Comenta qual você escolheria!',1.8],['E me segue pra mais contas! 🐷',2]]},
+   chunks:[['Antes de assinar, confere o custo total, o famoso <b>CET</b>.',4.0],['Comenta qual você escolheria!',2.67],['E me segue pra mais contas! 🐷',3.4]]},
 ];
 let acc=0;
 for(const s of SCENES){ s.start=acc; s.dur=s.chunks.reduce((a,c)=>a+c[1],0); s.end=acc+s.dur; acc=s.end; }

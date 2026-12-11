@@ -397,17 +397,17 @@ const POSES = {
 // ---------- scenes
 const SCENES = [
   {bg:'b1', head:'IPVA E IPTU', sub:'à vista ou parcelado?', big:'', pose:'point', prop:null, pig:{x:540,y:1380,s:1.5},
-   chunks:[['<b>Desconto à vista</b> ou deixar o dinheiro rendendo?',2.6],['Fiz a conta do <b>IPVA 2027</b> de São Paulo,',2.2],['e o resultado surpreende. 🐷',1.8]]},
+   chunks:[['<b>Desconto à vista</b> ou deixar o dinheiro rendendo?',3.77],['Fiz a conta do <b>IPVA 2027</b> de São Paulo,',4.52],['e o resultado surpreende. 🐷',2.4]]},
   {bg:'b2', head:'AS OPÇÕES', sub:'IPVA 2027 · SP', big:'', pose:'present', prop:'i2', pig:{x:300,y:1390,s:1.25},
-   chunks:[['Pagando em janeiro, você ganha <b>3% de desconto</b>.',2.6],['Ou parcela em até <b>5 vezes</b>, sem desconto,',2.2],['de março a setembro.',1.6]]},
+   chunks:[['Pagando em janeiro, você ganha <b>3% de desconto</b>.',3.7],['Ou parcela em até <b>5 vezes</b>, sem desconto,',3.42],['de março a setembro.',1.68]]},
   {bg:'b3', head:'A CONTA', sub:'IPVA de R$ 3 mil', big:'', pose:'point', prop:'i3', pig:{x:780,y:1390,s:1.2},
-   chunks:[['Num IPVA de <b>R$ 3 mil</b>, o desconto dá <b>R$ 90</b>.',2.6],['Mas se o dinheiro fica num CDB que rende 100% do CDI',2.8],['enquanto você paga as parcelas, rende uns <b>R$ 140</b>, já sem imposto.',3.4]]},
+   chunks:[['Num IPVA de <b>R$ 3 mil</b>, o desconto dá <b>R$ 90</b>.',4.23],['Mas se o dinheiro fica num CDB que rende 100% do CDI',4.32],['enquanto você paga as parcelas, rende uns <b>R$ 140</b>, já sem imposto.',4.96]]},
   {bg:'b5', head:'RESULTADO', sub:'', big:'', pose:'present', prop:'i4', pig:{x:300,y:1390,s:1.25},
-   chunks:[['Ou seja: dessa vez, <b>parcelar ganha</b>!',2.2],['Mas só se o dinheiro ficar <b>guardado rendendo</b>',2.4],['e não for gasto no caminho. 😅',1.8]]},
+   chunks:[['Ou seja: dessa vez, <b>parcelar ganha</b>!',3.46],['Mas só se o dinheiro ficar <b>guardado rendendo</b>',3.12],['e não for gasto no caminho. 😅',2.01]]},
   {bg:'b6', head:'ATENÇÃO', sub:'cada lugar tem sua regra', big:'', pose:'point', prop:'i5', pig:{x:780,y:1390,s:1.2},
-   chunks:[['Cada estado e cidade tem <b>regras diferentes</b>,',2.4],['e no IPTU tem prefeitura com desconto bem maior.',2.6],['A regra: desconto <b>maior</b> que o rendimento? Paga à vista.',3]]},
+   chunks:[['Cada estado e cidade tem <b>regras diferentes</b>,',2.74],['e no IPTU tem prefeitura com desconto bem maior.',3.3],['A regra: desconto <b>maior</b> que o rendimento? Paga à vista.',3.92]]},
   {bg:'b1', head:'FAZ A CONTA', sub:'antes de pagar o', big:'IPVA', pose:'open', prop:'p7', pig:{x:540,y:1400,s:1.22},
-   chunks:[['Confere as datas no site do seu estado e da prefeitura.',2.8],['Comenta se você paga à vista ou parcela!',2.2],['E me segue pra mais contas! 🐷',2]]},
+   chunks:[['Confere as datas no site do seu estado e da prefeitura.',2.93],['Comenta se você paga à vista ou parcela!',2.63],['E me segue pra mais contas! 🐷',3.3]]},
 ];
 let acc=0;
 for(const s of SCENES){ s.start=acc; s.dur=s.chunks.reduce((a,c)=>a+c[1],0); s.end=acc+s.dur; acc=s.end; }
