@@ -397,17 +397,17 @@ const POSES = {
 // ---------- scenes
 const SCENES = [
   {bg:'b1', head:'R$ 1 MILHÃO', sub:'quanto tempo dura?', big:'', pose:'point', prop:null, pig:{x:540,y:1380,s:1.5},
-   chunks:[['Quanto tempo dura <b>R$ 1 milhão</b>?',2.2],['Depende de quanto você <b>saca por mês</b>.',2.2],['Bora ver. 🐷',1.2]]},
+   chunks:[['Quanto tempo dura <b>R$ 1 milhão</b>?',3.42],['Depende de quanto você <b>saca por mês</b>.',2.75],['Bora ver. 🐷',0.88]]},
   {bg:'b2', head:'PARADO', sub:'sem render nada', big:'', pose:'present', prop:'m2', pig:{x:250,y:1390,s:1.15},
-   chunks:[['Se o dinheiro ficar <b>parado</b>',1.8],['e você sacar <b>R$ 10 mil</b> por mês,',2],['ele acaba em pouco mais de <b>8 anos</b>.',2.2]]},
+   chunks:[['Se o dinheiro ficar <b>parado</b>',1.72],['e você sacar <b>R$ 10 mil</b> por mês,',2.76],['ele acaba em pouco mais de <b>8 anos</b>.',3.05]]},
   {bg:'b3', head:'RENDENDO', sub:'5% ao ano acima da inflação', big:'', pose:'point', prop:'m3', pig:{x:780,y:1390,s:1.2},
-   chunks:[['Agora, investido rendendo <b>5% ao ano</b> acima da inflação,',3],['sacando os mesmos R$ 10 mil,',1.8],['dura uns <b>10 anos e meio</b>.',1.8]]},
+   chunks:[['Agora, investido rendendo <b>5% ao ano</b> acima da inflação,',4.57],['sacando os mesmos R$ 10 mil,',2.31],['dura uns <b>10 anos e meio</b>.',1.75]]},
   {bg:'b5', head:'SACANDO MENOS', sub:'simulação', big:'', pose:'present', prop:'m4', pig:{x:260,y:1390,s:1.12},
-   chunks:[['Sacando <b>R$ 5 mil</b> por mês, dura uns <b>34 anos</b>.',2.8],['E sacando até uns <b>R$ 4 mil</b> por mês,',2.2],['o rendimento cobre o saque e o milhão <b>não acaba</b>.',2.8]]},
+   chunks:[['Sacando <b>R$ 5 mil</b> por mês, dura uns <b>34 anos</b>.',3.96],['E sacando até uns <b>R$ 4 mil</b> por mês,',2.86],['o rendimento cobre o saque e o milhão <b>não acaba</b>.',3.87]]},
   {bg:'b6', head:'ATENÇÃO', sub:'', big:'', pose:'low', prop:'m5', pig:{x:780,y:1390,s:1.2},
-   chunks:[['Tudo isso é uma <b>simulação</b>, já descontando a inflação.',3],['O rendimento muda, e o <b>imposto</b> também entra na conta.',3],['Por isso, revise o plano todo ano.',1.8]]},
+   chunks:[['Tudo isso é uma <b>simulação</b>, já descontando a inflação.',3.59],['O rendimento muda, e o <b>imposto</b> também entra na conta.',3.58],['Por isso, revise o plano todo ano.',2.41]]},
   {bg:'b1', head:'O SEGREDO', sub:'é o tamanho do', big:'SAQUE', pose:'open', prop:'p7', pig:{x:540,y:1400,s:1.22},
-   chunks:[['Quanto menos você saca, <b>mais o dinheiro dura</b>.',2.4],['Comenta: quanto você sacaria por mês?',2.2],['E me segue pra mais contas! 🐷',2]]},
+   chunks:[['Quanto menos você saca, <b>mais o dinheiro dura</b>.',3.12],['Comenta: quanto você sacaria por mês?',3.11],['E me segue pra mais contas! 🐷',3.22]]},
 ];
 let acc=0;
 for(const s of SCENES){ s.start=acc; s.dur=s.chunks.reduce((a,c)=>a+c[1],0); s.end=acc+s.dur; acc=s.end; }
