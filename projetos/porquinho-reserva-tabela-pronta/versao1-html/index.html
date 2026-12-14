@@ -392,15 +392,15 @@ const POSES = {
 // ---------- scenes
 const SCENES = [
   {bg:'b1', head:'R$ 18 MIL?', sub:'reserva de emergência', big:'', pose:'point', prop:null, pig:{x:540,y:1380,s:1.5},
-   chunks:[['Gasta <b>R$ 3 mil</b> por mês?',1.8],['Sua reserva de emergência é de <b>R$ 18 mil</b>. 🐷',2.6]]},
+   chunks:[['Gasta <b>R$ 3 mil</b> por mês?',3.01],['Sua reserva de emergência é de <b>R$ 18 mil</b>. 🐷',4.94]]},
   {bg:'b2', head:'A CONTA', sub:'', big:'', pose:'present', prop:'r2', pig:{x:250,y:1390,s:1.15},
-   chunks:[['A conta: quanto você <b>gasta</b> por mês, vezes <b>6</b>.',2.6],['Autônomo? Vezes <b>12</b>, porque a renda varia.',2.6]]},
+   chunks:[['A conta: quanto você <b>gasta</b> por mês, vezes <b>6</b>.',4.08],['Autônomo? Vezes <b>12</b>, porque a renda varia.',3.59]]},
   {bg:'b5', head:'TABELA PRONTA', sub:'gasto por mês → reserva', big:'', pose:'present', prop:'r3', pig:{x:250,y:1390,s:1.08},
-   chunks:[['Gasta R$ 2 mil? Guarda <b>R$ 12 mil</b>.',2.2],['Gasta R$ 3 mil? <b>R$ 18 mil</b>.',1.8],['Gasta R$ 5 mil? <b>R$ 30 mil</b>.',1.8]]},
+   chunks:[['Gasta R$ 2 mil? Guarda <b>R$ 12 mil</b>.',3.59],['Gasta R$ 3 mil? <b>R$ 18 mil</b>.',3.34],['Gasta R$ 5 mil? <b>R$ 30 mil</b>.',3.22]]},
   {bg:'b3', head:'ONDE GUARDAR', sub:'', big:'', pose:'point', prop:'r4', pig:{x:780,y:1390,s:1.2},
-   chunks:[['Num lugar <b>seguro</b>, que dá pra sacar <b>no mesmo dia</b>,',2.6],['como Tesouro Selic ou CDB com liquidez diária.',2.6]]},
+   chunks:[['Num lugar <b>seguro</b>, que dá pra sacar <b>no mesmo dia</b>,',3.21],['como Tesouro Selic ou CDB com liquidez diária.',4.25]]},
   {bg:'b1', head:'COMECE', sub:'com o que der, mas comece', big:'HOJE', pose:'open', prop:'p7', pig:{x:540,y:1400,s:1.22},
-   chunks:[['Não tem tudo? Começa com o que der, <b>todo mês</b>.',2.6],['Manda pra quem precisa começar a reserva! 🐷',2.4]]},
+   chunks:[['Não tem tudo? Começa com o que der, <b>todo mês</b>.',3.55],['Manda pra quem precisa começar a reserva! 🐷',3.75]]},
 ];
 let acc=0;
 for(const s of SCENES){ s.start=acc; s.dur=s.chunks.reduce((a,c)=>a+c[1],0); s.end=acc+s.dur; acc=s.end; }

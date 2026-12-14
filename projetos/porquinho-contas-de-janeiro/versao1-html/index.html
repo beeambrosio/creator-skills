@@ -392,15 +392,15 @@ const POSES = {
 // ---------- scenes
 const SCENES = [
   {bg:'b1', head:'R$ 2.400', sub:'só de IPVA em janeiro', big:'', pose:'point', prop:null, pig:{x:540,y:1380,s:1.5},
-   chunks:[['Tem carro de <b>R$ 60 mil</b> em São Paulo?',2.2],['Janeiro vai te cobrar uns <b>R$ 2.400</b> de IPVA. 😱',2.6]]},
+   chunks:[['Tem carro de <b>R$ 60 mil</b> em São Paulo?',2.73],['Janeiro vai te cobrar uns <b>R$ 2.400</b> de IPVA. 😱',4.45]]},
   {bg:'b6', head:'NÃO É SÓ ISSO', sub:'', big:'', pose:'low', prop:'j2', pig:{x:780,y:1390,s:1.2},
-   chunks:[['E ainda tem o <b>IPTU</b>,',1.6],['<b>material escolar</b>, matrícula',2],['e a fatura das <b>compras de Natal</b>.',2.2]]},
+   chunks:[['E ainda tem o <b>IPTU</b>,',2.17],['<b>material escolar</b>, matrícula',2.67],['e a fatura das <b>compras de Natal</b>.',2.15]]},
   {bg:'b2', head:'O PLANO', sub:'', big:'', pose:'present', prop:'j3', pig:{x:250,y:1390,s:1.15},
-   chunks:[['Faz agora uma <b>lista</b> com todas essas contas',2.4],['e separa uma parte do <b>13º</b> pra pagar.',2.2]]},
+   chunks:[['Faz agora uma <b>lista</b> com todas essas contas',2.86],['e separa uma parte do <b>13º</b> pra pagar.',2.81]]},
   {bg:'b3', head:'ECONOMIZE', sub:'', big:'', pose:'point', prop:'j4', pig:{x:780,y:1390,s:1.2},
-   chunks:[['Pagando o IPVA em janeiro, São Paulo dá <b>3% de desconto</b>.',3],['No material, pesquisa preço e <b>reaproveita</b> o do ano passado.',3]]},
+   chunks:[['Pagando o IPVA em janeiro, São Paulo dá <b>3% de desconto</b>.',4.09],['No material, pesquisa preço e <b>reaproveita</b> o do ano passado.',3.77]]},
   {bg:'b1', head:'PREPARE-SE', sub:'dezembro é hora de pensar em', big:'JANEIRO', pose:'open', prop:'p7', pig:{x:540,y:1400,s:1.22},
-   chunks:[['Comenta qual conta mais pesa no seu janeiro!',2.4],['E manda pra quem precisa se organizar! 🐷',2.2]]},
+   chunks:[['Comenta qual conta mais pesa no seu janeiro!',2.78],['E manda pra quem precisa se organizar! 🐷',3.65]]},
 ];
 let acc=0;
 for(const s of SCENES){ s.start=acc; s.dur=s.chunks.reduce((a,c)=>a+c[1],0); s.end=acc+s.dur; acc=s.end; }
