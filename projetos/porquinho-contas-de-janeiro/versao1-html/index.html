@@ -397,17 +397,17 @@ const POSES = {
 // ---------- scenes
 const SCENES = [
   {bg:'b1', head:'4 CONTAS', sub:'chegando em janeiro', big:'', pose:'point', prop:null, pig:{x:540,y:1380,s:1.5},
-   chunks:[['Janeiro chega com <b>4 contas</b> de uma vez.',2.2],['Já separou o dinheiro? 🐷',1.8]]},
+   chunks:[['Janeiro chega com <b>4 contas</b> de uma vez.',3.32],['Já separou o dinheiro? 🐷',1.89]]},
   {bg:'b6', head:'AS 4 CONTAS', sub:'', big:'', pose:'low', prop:'j2', pig:{x:780,y:1390,s:1.2},
-   chunks:[['<b>IPVA</b>, <b>IPTU</b>,',1.6],['<b>material escolar</b>',1.4],['e a fatura das <b>compras de Natal</b>.',2.2]]},
+   chunks:[['<b>IPVA</b>, <b>IPTU</b>,',2.43],['<b>material escolar</b>',1.66],['e a fatura das <b>compras de Natal</b>.',2.88]]},
   {bg:'b2', head:'O PLANO', sub:'', big:'', pose:'present', prop:'j3', pig:{x:250,y:1390,s:1.15},
-   chunks:[['Soma tudo e separa do <b>13º</b> agora,',2.2],['antes que ele suma nas festas.',1.8]]},
+   chunks:[['Soma tudo e separa do <b>13º</b> agora,',4.8],['antes que ele suma nas festas.',1.99]]},
   {bg:'b3', head:'IPVA E IPTU', sub:'', big:'', pose:'point', prop:'j4', pig:{x:780,y:1390,s:1.2},
-   chunks:[['Confere o desconto à vista: em SP, o IPVA tem <b>3%</b> em janeiro.',3.2],['Não dá? Parcela: é <b>sem juros</b>.',2],['O que não pode é <b>atrasar</b>: aí vem multa e juros.',2.6]]},
+   chunks:[['Confere o desconto à vista: em SP, o IPVA tem <b>3%</b> em janeiro.',5.46],['Não dá? Parcela: é <b>sem juros</b>.',3.0],['O que não pode é <b>atrasar</b>: aí vem multa e juros.',4.09]]},
   {bg:'b5', head:'MATERIAL ESCOLAR', sub:'é lei!', big:'', pose:'point', prop:'j5', pig:{x:780,y:1390,s:1.2},
-   chunks:[['E sabia que a escola <b>não pode</b> pedir material de uso coletivo,',3.2],['como papel higiênico e produto de limpeza?',2.2],['Nem obrigar marca ou papelaria. <b>É lei!</b>',2.4]]},
+   chunks:[['E sabia que a escola <b>não pode</b> pedir material de uso coletivo,',3.89],['como papel higiênico e produto de limpeza?',2.83],['Nem obrigar marca ou papelaria. <b>É lei!</b>',3.19]]},
   {bg:'b1', head:'FATURA DO NATAL', sub:'pague a fatura', big:'INTEIRA', pose:'open', prop:'p7', pig:{x:540,y:1400,s:1.22},
-   chunks:[['E a fatura do Natal: paga <b>inteira</b>, nunca o mínimo.',2.8],['Manda pra quem precisa se organizar pra janeiro! 🐷',2.6]]},
+   chunks:[['E a fatura do Natal: paga <b>inteira</b>, nunca o mínimo.',3.81],['Manda pra quem precisa se organizar pra janeiro! 🐷',3.87]]},
 ];
 let acc=0;
 for(const s of SCENES){ s.start=acc; s.dur=s.chunks.reduce((a,c)=>a+c[1],0); s.end=acc+s.dur; acc=s.end; }
