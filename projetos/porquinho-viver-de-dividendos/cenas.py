@@ -1,5 +1,6 @@
 # Gera versao1-html/index.original.html deste vídeo a partir do molde (projetos/porquinho-base/molde.py).
 # Simulação: R$ 1.000/mês = R$ 12.000/ano. Dividend yield hipotético de 8% ao ano -> R$ 150 mil; de 6% -> R$ 200 mil.
+# Versão editada (pedido da usuária, 16/12): sem as cenas do conceito de dividendo e do 'atenção', e sem a fala 'esses números são só uma simulação'.
 # Sem citar ações (pauta: não soar como recomendação); dividendos variam e podem ser cortados.
 import sys
 from pathlib import Path
@@ -11,16 +12,12 @@ from simples import std_draw, calc, bar, warn, GROWBAR_JS
 SCENES = r"""const SCENES = [
   {bg:'b1', head:'VIVER DE DIVIDENDOS', sub:'', big:'', pose:'point', prop:null, pig:{x:540,y:1380,s:1.5},
    chunks:[['Quanto precisa investir',1.6],['pra receber <b>R$ 1.000 por mês</b> em dividendos?',2.6],['Bora fazer a conta. 🐷',1.6]]},
-  {bg:'b2', head:'DIVIDENDO', sub:'', big:'', pose:'present', prop:'d2', pig:{x:250,y:1390,s:1.15},
-   chunks:[['Dividendo é a parte do <b>lucro</b>',1.8],['que a empresa divide com quem tem as <b>ações</b> dela.',2.6],['Quanto ela paga por ano, perto do preço da ação, é o <b>dividend yield</b>.',3.6]]},
   {bg:'b3', head:'A CONTA', sub:'simulação', big:'', pose:'point', prop:'d3', pig:{x:780,y:1390,s:1.2},
    chunks:[['R$ 1.000 por mês são <b>R$ 12 mil</b> por ano.',2.4],['Se as ações pagarem <b>8% ao ano</b>,',2],['você precisa de uns <b>R$ 150 mil</b> investidos.',2.4]]},
   {bg:'b5', head:'E SE PAGAR MENOS?', sub:'', big:'', pose:'present', prop:'d4', pig:{x:260,y:1390,s:1.12},
    chunks:[['Se pagarem <b>6%</b>,',1.4],['já precisa de uns <b>R$ 200 mil</b>.',2],['Quanto menor o dividendo, <b>mais dinheiro</b> você precisa.',2.8]]},
-  {bg:'b6', head:'ATENÇÃO', sub:'', big:'', pose:'low', prop:'d5', pig:{x:780,y:1390,s:1.2},
-   chunks:[['Mas cuidado: dividendo <b>não é salário</b>.',2.2],['Ele muda todo ano e pode até ser <b>cortado</b>.',2.4],['Por isso, não coloque tudo numa empresa só.',2.4]]},
   {bg:'b1', head:'O SEGREDO', sub:'reinvestir e dar', big:'TEMPO', pose:'open', prop:'p7', pig:{x:540,y:1400,s:1.22},
-   chunks:[['Esses números são só uma <b>simulação</b>.',2],['O segredo é começar com pouco e <b>reinvestir</b> os dividendos.',3],['Me segue pra mais contas! 🐷',2]]},
+   chunks:[['O segredo é começar com pouco e <b>reinvestir</b> os dividendos.',3],['Me segue pra mais contas! 🐷',2]]},
 ];"""
 
 PROPS = f"""
