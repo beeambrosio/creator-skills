@@ -33,6 +33,7 @@ PROPS = f"""
   </g>
   <g id="d4" opacity="0">
     {bar("b4a", "8% ao ano", "R$ 150 mil", 225, "url(#gGreen)", "#16a34a", 130, 28)}
+    {pill("variaD4", "📉 dividendos variam", 380, "url(#gWhiteCard)", "#3b2a22", 36)}
     {bar("b4b", "6% ao ano", "R$ 200 mil", 300, "url(#gRed)", "#8c1016", 130, 28)}
     
   </g>
@@ -49,6 +50,7 @@ DRAW = GROWBAR_JS + (std_draw("d2", "calcD2", "acoesD2", "yieldD2", x=800)
   if(s.prop==='d4'){
     growbar('b4a',750,1300,easeOut(clamp((lt-0.3)/0.8)),225);
     growbar('b4b',960,1300,easeOut(clamp((lt-c1)/1.0)),300);
+    tr('variaD4',800,620,pin(c2));
   }
 """
 
