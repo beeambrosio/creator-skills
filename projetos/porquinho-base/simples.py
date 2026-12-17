@@ -47,3 +47,18 @@ def calc(id_, l1, l2, l3="", fs=76, w=460, h=380):
              f'<text x="0" y="0" text-anchor="middle" dominant-baseline="central" {FT} font-size="{fs}" fill="#3b2a22">{l2}</text>'
              f'<text x="0" y="110" text-anchor="middle" dominant-baseline="central" {FT} font-size="52" fill="#16a34a">{l3}</text>')
     return card(id_, inner, w, h)
+
+
+def cofrinho(id_, body="#f4a3b4", dark="#d9748a", label="", lfs=40):
+    """A piggy bank (cofrinho) seen from the side, about 360 x 280, centered on (0,0), with an optional label on its belly."""
+    from molde import FT
+    lab = (f'<text x="-10" y="30" text-anchor="middle" dominant-baseline="central" {FT} font-size="{lfs}" fill="#fff" '
+           f'stroke="{dark}" stroke-width="6" paint-order="stroke">{label}</text>') if label else ""
+    return (f'<g id="{id_}" filter="url(#soft)">'
+            f'<rect x="-110" y="70" width="46" height="70" rx="16" fill="{dark}"/><rect x="50" y="70" width="46" height="70" rx="16" fill="{dark}"/>'
+            f'<path d="M-150 -20 q-50 -20 -40 30" stroke="{dark}" stroke-width="12" fill="none" stroke-linecap="round"/>'
+            f'<ellipse cx="-10" cy="10" rx="160" ry="120" fill="{body}" stroke="{dark}" stroke-width="7"/>'
+            f'<path d="M60 -95 L95 -160 L120 -85 Z" fill="{body}" stroke="{dark}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<ellipse cx="150" cy="15" rx="34" ry="42" fill="{dark}"/><circle cx="143" cy="2" r="7" fill="#7a3046"/><circle cx="143" cy="28" r="7" fill="#7a3046"/>'
+            f'<circle cx="95" cy="-30" r="11" fill="#3b2a22"/>'
+            f'<rect x="-60" y="-112" width="80" height="14" rx="7" fill="#7a3046"/>{lab}</g>')
