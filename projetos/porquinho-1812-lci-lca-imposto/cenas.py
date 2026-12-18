@@ -21,6 +21,13 @@ SCENES = r"""const SCENES = [
    chunks:[['Salva pra conferir depois',1.6],['e me segue! 🐷',1.4]]},
 ];"""
 
+escudo = ('<g id="s2" filter="url(#soft)">'
+  '<path d="M0 -150 L130 -105 L130 0 Q130 105 0 160 Q-130 105 -130 0 L-130 -105 Z" fill="url(#gGreen)" stroke="#16a34a" stroke-width="6" stroke-linejoin="round"/>'
+  f'<text x="0" y="-80" text-anchor="middle" dominant-baseline="central" {FT} font-size="60" fill="#fff">✓</text>'
+  f'<text x="0" y="-18" text-anchor="middle" dominant-baseline="central" {FM} font-size="27" fill="#fff">quem já tem:</text>'
+  f'<text x="0" y="30" text-anchor="middle" dominant-baseline="central" {FT} font-size="38" fill="#fff">regra</text>'
+  f'<text x="0" y="76" text-anchor="middle" dominant-baseline="central" {FT} font-size="38" fill="#fff">de hoje</text></g>')
+
 PROPS = f"""
   <g id="h0" opacity="0">
     {bigtxt("q0", "LCI e LCA", 92, "#3b2a22", -120)}
@@ -32,7 +39,7 @@ PROPS = f"""
     {pill("e1b", "LCI · LCA · CRI · CRA", 420, "url(#gWhiteCard)", "#3b2a22", 34)}
   </g>
   <g id="k2" opacity="0">
-    {shield("s2", "✓", "quem já tem", "regra de hoje")}
+    {escudo}
     {pill("e2a", "até o vencimento", 360, "url(#gWhiteCard)", "#3b2a22", 34)}
     {pill("e2b", "⏳ regra oficial pendente", 440, "url(#gWhiteCard)", "#3b2a22", 32)}
   </g>
